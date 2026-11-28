@@ -24,6 +24,9 @@
         UNIFI_POLICY_DELETE = "false";
         # Granted for RF scans; also unlocks reboot/upgrade/radio edits (each still preview+confirm).
         UNIFI_POLICY_NETWORK_DEVICES_UPDATE = "true";
+        # SSIDs and AP groups (dedicated VR SSID); deletes stay off.
+        UNIFI_POLICY_NETWORK_WLANS_CREATE = "true";
+        UNIFI_POLICY_NETWORK_WLANS_UPDATE = "true";
       };
     };
   };
