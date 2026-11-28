@@ -17,6 +17,11 @@ final: prev: let
 in {
   steamvr-exporter = final.writeShellApplication {
     name = "steamvr-exporter";
-    text = ''exec ${python}/bin/python3 -I ${./steamvr-exporter/exporter.py} "$@"'';
+    # SteamVR's vrclient.so needs libGL/libEGL/libuuid, absent from NixOS's
+    # default search path; without them init fails with VRClientDLLNotFound.
+    text = ''
+      export LD_LIBRARY_PATH=${final.lib.makeLibraryPath [final.libglvnd final.util-linux.lib]}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+      exec ${python}/bin/python3 -I ${./steamvr-exporter/exporter.py} "$@"
+    '';
   };
 }

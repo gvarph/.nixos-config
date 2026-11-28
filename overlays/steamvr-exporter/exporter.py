@@ -99,15 +99,21 @@ class CompositorPoller:
         self.compositor = None
         self.last_index = None
         self.last_pid = None
-        self.timings = (openvr.Compositor_FrameTiming * self.BATCH)()
+        self.last_error = None
+        self.timings =(openvr.Compositor_FrameTiming * self.BATCH)()
         self.timings[0].m_nSize = ctypes.sizeof(openvr.Compositor_FrameTiming)
 
     def connect(self):
         try:
             openvr.init(openvr.VRApplication_Background)
         except openvr.error_code.OpenVRError as e:
-            log.debug("SteamVR not available: %s", e)
+            # "No server" just means SteamVR is closed; anything else is a setup fault.
+            level = logging.DEBUG if "NoServer" in type(e).__name__ else logging.WARNING
+            if type(e) is not self.last_error:
+                log.log(level, "SteamVR not available: %s", type(e).__name__)
+            self.last_error = type(e)
             return False
+        self.last_error = None
         self.compositor = openvr.VRCompositor()
         self.last_index = None
         log.info("connected to SteamVR")
