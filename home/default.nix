@@ -46,6 +46,8 @@
       extraArgs = "--keep 5 --keep-since 30d";
     };
   };
+  # nh 4.5's built-in rom progress view streams every build's full log.
+  home.sessionVariables.NH_ROM = "off";
 
   home.packages = with pkgs; [
     alejandra
