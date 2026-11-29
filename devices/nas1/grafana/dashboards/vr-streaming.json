@@ -1,0 +1,387 @@
+{
+  "uid": "vr-streaming",
+  "title": "VR streaming (Steam Frame)",
+  "tags": [
+    "unifi",
+    "steamvr"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Frame signal / noise",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dBm",
+          "custom": {
+            "stacking": {
+              "mode": "none"
+            },
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "unpoller_client_radio_signal_db{mac=\"90:82:c3:95:c6:4f\"}",
+          "legendFormat": "signal {{ap_name}} ch{{channel}} {{essid}}"
+        },
+        {
+          "refId": "B",
+          "expr": "unpoller_client_noise_db{mac=\"90:82:c3:95:c6:4f\"}",
+          "legendFormat": "noise"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Frame link rate",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "custom": {
+            "stacking": {
+              "mode": "none"
+            },
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "unpoller_client_radio_transmit_rate_bps{mac=\"90:82:c3:95:c6:4f\"}",
+          "legendFormat": "AP\u2192Frame"
+        },
+        {
+          "refId": "B",
+          "expr": "unpoller_client_radio_receive_rate_bps{mac=\"90:82:c3:95:c6:4f\"}",
+          "legendFormat": "Frame\u2192AP"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Frame Wi-Fi retries (% of tx attempts)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "stacking": {
+              "mode": "none"
+            },
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * rate(unpoller_client_transmit_retries_total{mac=\"90:82:c3:95:c6:4f\"}[$__rate_interval]) / rate(unpoller_client_wifi_attempts_transmit_total{mac=\"90:82:c3:95:c6:4f\"}[$__rate_interval])",
+          "legendFormat": "retries %"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Frame traffic",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "custom": {
+            "stacking": {
+              "mode": "none"
+            },
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(unpoller_client_transmit_bytes_total{mac=\"90:82:c3:95:c6:4f\"}[$__rate_interval])*8",
+          "legendFormat": "to Frame"
+        },
+        {
+          "refId": "B",
+          "expr": "rate(unpoller_client_receive_bytes_total{mac=\"90:82:c3:95:c6:4f\"}[$__rate_interval])*8",
+          "legendFormat": "from Frame"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Stream problem causes (frames/s)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 30,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (cause) (rate(steamvr_link_frame_cause_total[$__rate_interval]))",
+          "legendFormat": "{{cause}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Bad frame outcomes (% of streamed frames)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "stacking": {
+              "mode": "normal"
+            },
+            "fillOpacity": 30,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum by (outcome) (rate(steamvr_link_frame_outcome_total[$__rate_interval])) / scalar(sum(rate(steamvr_link_frames_total[$__rate_interval])))",
+          "legendFormat": "{{outcome}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "SteamVR transfer latency / GPU (p95)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "stacking": {
+              "mode": "none"
+            },
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(steamvr_transfer_latency_ms_bucket[$__rate_interval])))",
+          "legendFormat": "transfer p95"
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(steamvr_total_gpu_ms_bucket[$__rate_interval])))",
+          "legendFormat": "total GPU p95"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "AP channel utilisation",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "stacking": {
+              "mode": "none"
+            },
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "unpoller_device_radio_channel_utilization_total_ratio * 100",
+          "legendFormat": "{{name}} {{radio}}"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  }
+}
