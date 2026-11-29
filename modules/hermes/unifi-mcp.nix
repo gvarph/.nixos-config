@@ -20,8 +20,8 @@
     environment = {
       UV_PYTHON = lib.getExe pkgs.python313;
       UV_PYTHON_DOWNLOADS = "never";
-      UV_CACHE_DIR = "/var/cache/unifi-mcp";
-      HOME = "/var/cache/unifi-mcp";
+      UV_CACHE_DIR = "/var/cache/unifi-mcp-uv";
+      HOME = "/var/cache/unifi-mcp-uv";
       UNIFI_HOST = "10.0.1.1";
       UNIFI_USERNAME = "mcp";
       UNIFI_PASSWORD_FILE = "%d/password";
@@ -45,7 +45,8 @@
       # /var/cache/private, and uvx can't exec the tool it installed there.
       User = "unifi-mcp";
       Group = "unifi-mcp";
-      CacheDirectory = "unifi-mcp";
+      # Fresh name: the DynamicUser-era /var/cache/unifi-mcp is owned by nobody.
+      CacheDirectory = "unifi-mcp-uv";
       Restart = "on-failure";
       RestartSec = 10;
       ProtectSystem = "strict";
