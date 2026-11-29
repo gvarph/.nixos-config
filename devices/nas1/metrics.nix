@@ -83,6 +83,11 @@
         job = "unpoller";
         target = "127.0.0.1:9130";
       }
+      # LLM calls and tokens Hindsight spends on fact extraction (hindsight.nix).
+      {
+        job = "hindsight";
+        target = "127.0.0.1:8436";
+      }
       {
         job = "redis-exporter";
         instance = "paperless-broker";
