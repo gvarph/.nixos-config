@@ -86,6 +86,7 @@
       (import ./overlays/audible-rs.nix)
       (import ./overlays/frame-control.nix)
       (import ./overlays/steamvr-exporter.nix)
+      (import ./overlays/immich-places-mcp.nix)
 
       claude-code.overlays.default
       (import ./overlays/claude-code-node.nix)
