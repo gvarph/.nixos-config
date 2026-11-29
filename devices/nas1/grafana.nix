@@ -81,6 +81,8 @@
           disableDeletion = false;
           allowUiUpdates = true;
           options.path = ./grafana/dashboards;
+          # Subdirectories (e.g. UniFi/) become Grafana folders of the same name.
+          options.foldersFromFilesStructure = true;
         }
       ];
 
