@@ -80,6 +80,10 @@
         target = "127.0.0.1:9121";
       }
       {
+        job = "unpoller";
+        target = "127.0.0.1:9130";
+      }
+      {
         job = "redis-exporter";
         instance = "paperless-broker";
         target = "127.0.0.1:9122";
@@ -161,6 +165,22 @@ in {
     };
   };
   systemd.services.vmagent.after = ["victoriametrics.service"];
+
+  # UniFi client, AP radio, switch and gateway stats. Logs in with the unifi MCP
+  # account; no DPI (many series, needs extra controller setup).
+  services.prometheus.exporters.unpoller = {
+    enable = true;
+    listenAddress = "127.0.0.1";
+    controllers = [
+      {
+        url = "https://10.0.1.1";
+        user = "mcp";
+        pass = config.age.secrets.unifi_mcp_password.path;
+        # Self-signed cert and the module has no pinning option; LAN-only hop.
+        verify_ssl = false;
+      }
+    ];
+  };
 
   # Basic auth for pushes into VictoriaMetrics via metrics.gvarph.com (nginx.nix);
   # pushed series carry their own job/instance labels instead of a scrape target.

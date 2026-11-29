@@ -195,10 +195,12 @@ in {
     file = ../../secrets/ha_mcp_token.age;
     owner = "gvarph";
   };
-  # Read by the unifi MCP server, which runs as user gvarph.
+  # Read by the unifi MCP server (user gvarph) and unpoller (metrics.nix).
   age.secrets.unifi_mcp_password = {
     file = ../../secrets/unifi_mcp_password.age;
     owner = "gvarph";
+    group = "unpoller-exporter";
+    mode = "0440";
   };
   # Read by the personal-gmail MCP server, which runs as user gvarph.
   age.secrets."personal-gmail-oauth-keys" = {
