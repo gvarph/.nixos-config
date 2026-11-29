@@ -1,6 +1,6 @@
 {lib, ...}: let
   # Loopback MCP units (mcp-victoria.nix, fitness-mcp.nix) Hermes connects to.
-  localUnits = ["mcp-victoriametrics.service" "mcp-victorialogs.service" "garmin-mcp.service" "hevy-mcp.service" "qbittorrent-mcp.service"];
+  localUnits = ["mcp-victoriametrics.service" "mcp-victorialogs.service" "garmin-mcp.service" "hevy-mcp.service" "qbittorrent-mcp.service" "unifi-mcp.service"];
 in {
   # All of Hermes's MCP servers. Read tools only, each by explicit allowlist
   # (write tools are added only on request), except Hermes's own AgentMail inbox.
@@ -81,6 +81,9 @@ in {
           "get_system_info"
         ];
       };
+      # Lazy mode exposes meta-tools (index/execute/batch); writes are refused
+      # server-side (UNIFI_POLICY_*=false, unifi-mcp.nix).
+      unifi.url = "http://127.0.0.1:8435/mcp";
       # Trek: plain OAuth (dynamic client registration), all tools; the scopes
       # approved on Trek's consent page decide what it may do. One-time login
       # as hermes: `hermes mcp login trek`.
