@@ -6,6 +6,7 @@
     ./mcp-victoria.nix # VictoriaMetrics / VictoriaLogs MCP units
     ./fitness-mcp.nix # Garmin / Hevy MCP units
     ./unifi-mcp.nix # read-only UniFi Network MCP unit
+    ./hindsight.nix # Hindsight memory provider (server in devices/nas1/hindsight.nix)
     ./searxng.nix # local metasearch (alternative web_search backend)
     ./deepseek-web.nix # web_search + web_extract backend (DeepSeek plugin)
     ./camofox.nix # browser backend

@@ -52,6 +52,7 @@ in {
     ./db-exporters.nix
     ./podman.nix
     ./trek.nix
+    ./hindsight.nix
     ./9router.nix
     ./hevy2garmin.nix
     ./audiobookshelf.nix

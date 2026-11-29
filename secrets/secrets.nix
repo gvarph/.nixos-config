@@ -78,6 +78,8 @@ in {
   "hermes_env.age".publicKeys = [nas1];
   # SearXNG: SEARX_SECRET_KEY (server.secret_key).
   "searx_env.age".publicKeys = [nas1];
+  # Hindsight memory server: HINDSIGHT_API_LLM_API_KEY (DeepSeek, for fact extraction).
+  "hindsight_env.age".publicKeys = [nas1];
   # crowdsec-web-ui: LAPI machine password (+ OIDC client once configured).
   "crowdsec-web-ui_env.age".publicKeys = [nas1];
   # LAN binary cache (modules/lan-cache.nix): each host's harmonia signing key.

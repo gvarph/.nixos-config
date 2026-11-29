@@ -29,6 +29,7 @@
     "rpool/flash/trek"
     "rpool/flash/hevy2garmin"
     "rpool/flash/hermes"
+    "rpool/flash/hindsight"
 
     # HDD datasets
     "tank/immich"
