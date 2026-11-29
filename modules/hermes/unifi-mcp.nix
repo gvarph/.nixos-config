@@ -6,6 +6,12 @@
 }: {
   # Read-only UniFi Network MCP for Hermes (wired up in mcp.nix), Streamable HTTP
   # on loopback. Same server and login as home/mcp/unifi.nix, but every write is off.
+  users.users.unifi-mcp = {
+    isSystemUser = true;
+    group = "unifi-mcp";
+  };
+  users.groups.unifi-mcp = {};
+
   systemd.services.unifi-mcp = {
     description = "UniFi Network MCP server, read-only (Streamable HTTP, loopback)";
     wantedBy = ["multi-user.target"];
@@ -35,7 +41,10 @@
     serviceConfig = {
       ExecStart = "${pkgs.uv}/bin/uvx unifi-network-mcp==0.50.3";
       LoadCredential = "password:${config.age.secrets.unifi_mcp_password.path}";
-      DynamicUser = true;
+      # Static user: with DynamicUser the cache sits behind root-only
+      # /var/cache/private, and uvx can't exec the tool it installed there.
+      User = "unifi-mcp";
+      Group = "unifi-mcp";
       CacheDirectory = "unifi-mcp";
       Restart = "on-failure";
       RestartSec = 10;
