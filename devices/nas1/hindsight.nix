@@ -7,6 +7,8 @@
   # API on 127.0.0.1:8436, control-plane UI on 127.0.0.1:8437. Local embeddings
   # and reranker ship in the full image; fact extraction uses DeepSeek.
   age.secrets.hindsight_env.file = ../../secrets/hindsight_env.age;
+  # A re-encrypted key keeps the same /run/agenix path, so restart on its content.
+  systemd.services.hindsight.restartTriggers = [config.age.secrets.hindsight_env.file];
 
   virtualisation.quadlet = let
     inherit (config.virtualisation.quadlet) networks containers;

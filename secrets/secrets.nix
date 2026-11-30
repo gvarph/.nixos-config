@@ -78,7 +78,7 @@ in {
   "hermes_env.age".publicKeys = [nas1];
   # SearXNG: SEARX_SECRET_KEY (server.secret_key).
   "searx_env.age".publicKeys = [nas1];
-  # Hindsight memory server: HINDSIGHT_API_LLM_API_KEY (DeepSeek, for fact extraction).
+  # Hindsight memory server: HINDSIGHT_API_LLM_API_KEY (its own DeepSeek key, for fact extraction).
   "hindsight_env.age".publicKeys = [nas1];
   # Immich API key (asset.read and other reads, no writes) for the immich-places MCP.
   "immich_mcp_api_key.age".publicKeys = [nas1];
