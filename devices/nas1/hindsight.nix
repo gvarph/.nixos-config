@@ -65,6 +65,9 @@
           HINDSIGHT_API_LLM_PROVIDER = "deepseek";
           HINDSIGHT_API_LLM_MODEL = "deepseek-flash"; # = DeepSeek-V4.1-Flash, as Hermes
           HINDSIGHT_API_LLM_BASE_URL = "https://api.deepseek.com";
+          # The deepseek-flash alias thinks by default and Hindsight sends no toggle; reasoning
+          # was ~70% of its output tokens. Structured JSON calls don't need it.
+          HINDSIGHT_API_LLM_EXTRA_BODY = builtins.toJSON {thinking.type = "disabled";};
           # Default is the container hostname, which changes on every restart.
           HINDSIGHT_API_WORKER_ID = "hindsight";
         };
