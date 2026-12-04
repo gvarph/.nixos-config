@@ -13,6 +13,11 @@
 # https://github.com/SnosMe/awakened-poe-trade/issues/1647
 # --force-device-scale-factor=1 is a separate 4K sizing choice.
 #
+# Core dumps are off: APT often aborts (SIGABRT) as it exits, and
+# Electron's tens-of-GB address space makes systemd-coredump write and re-read
+# that much through dm-crypt for ~10 MB of compressed output, stalling the
+# desktop for ~1.5 min. RLIMIT_CORE=0 makes systemd-coredump just log it.
+#
 # Consumed via pkgs.awakened-poe-trade by devices/desktop (systemPackages) and
 # by the with-apt wrapper in linux/features/gaming.nix, hence an overlay rather
 # than a local package definition.
@@ -26,6 +31,7 @@ in {
     nativeBuildInputs = [final.makeWrapper];
     extraInstallCommands = ''
       wrapProgram $out/bin/awakened-poe-trade \
+        --run 'ulimit -c 0' \
         --set XDG_SESSION_TYPE x11 \
         --add-flags "--ozone-platform=x11 --force-device-scale-factor=1"
       install -Dm444 ${contents}/awakened-poe-trade.desktop \
