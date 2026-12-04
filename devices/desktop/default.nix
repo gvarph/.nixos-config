@@ -161,6 +161,15 @@ in {
 
   boot.kernelModules = ["k10temp"];
 
+  # Skip storing cores of processes over 2 GiB. Electron/Chromium apps reserve
+  # tens of GB of address space; systemd-coredump writes the raw core out and
+  # reads it back to compress it, which through dm-crypt stalls the whole
+  # desktop for minutes. Small crashes (rofi, steam, vrserver) still get kept.
+  systemd.coredump.settings.Coredump = {
+    ProcessSizeMax = "2G";
+    ExternalSizeMax = "2G";
+  };
+
   services.avahi = {
     enable = true;
     nssmdns4 = true; # Allows software to resolve .local names
