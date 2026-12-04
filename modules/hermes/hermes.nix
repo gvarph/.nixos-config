@@ -32,6 +32,11 @@ in {
     file = ../../secrets/hermes_env.age;
     owner = "hermes";
   };
+  # TREG_API_KEY for the treg MCP server (mcp.nix).
+  age.secrets.treg_env = {
+    file = ../../secrets/treg_env.age;
+    owner = "hermes";
+  };
 
   # The agent runs natively as the unprivileged `hermes` user; its shell /
   # Python commands run in the podman sandbox (sandbox.nix).
@@ -40,7 +45,7 @@ in {
     package = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default.override {inherit version;};
     inherit stateDir;
     workingDirectory = "${stateDir}/workspace";
-    environmentFiles = [config.age.secrets.hermes_env.path];
+    environmentFiles = [config.age.secrets.hermes_env.path config.age.secrets.treg_env.path];
     settings = {
       # User plugins are opt-in. Each extraPlugins derivation is named after its
       # plugin, so everything Nix links is enabled.
@@ -123,6 +128,7 @@ in {
     # referenced by the units, so changes would otherwise not restart the processes.
     restartTriggers = [
       config.age.secrets.hermes_env.file
+      config.age.secrets.treg_env.file
       cfg.extraPlugins
       (builtins.toJSON cfg.settings)
       (builtins.toJSON cfg.environment)

@@ -93,6 +93,12 @@ in {
         url = "https://trek.gvarph.com/mcp";
         auth = "oauth";
       };
+      # treg.to tool catalog (team my-team-wvxm3f, prepaid). All tools: calls spend the
+      # balance. TREG_API_KEY comes from treg_env.
+      treg = {
+        url = "https://treg.to/mcp/";
+        headers.Authorization = "Bearer \${TREG_API_KEY}";
+      };
       # Hermes's own inbox, so all tools. AGENTMAIL_API_KEY comes from hermes_env.
       agentmail = {
         url = "https://mcp.agentmail.to/mcp";

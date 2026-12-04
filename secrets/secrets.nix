@@ -17,6 +17,8 @@ in {
   "ha_mcp_token.age".publicKeys = [nas1];
   # Password of the View Only local UniFi account used by the unifi MCP server.
   "unifi_mcp_password.age".publicKeys = [nas1];
+  # Hermes's treg MCP: TREG_API_KEY (treg.to team my-team-wvxm3f).
+  "treg_env.age".publicKeys = [nas1];
   # gcp-oauth.keys.json (OAuth client id + secret) for the personal-gmail MCP.
   "personal-gmail-oauth-keys.age".publicKeys = [nas1];
   # Dedicated SSH key for the Hetzner Storage Box (restic offsite backup).
