@@ -347,6 +347,15 @@ in {
           proxyWebsockets = true;
         };
       };
+      # Hindsight control-plane UI; no auth of its own, oauth2-proxy is the gate.
+      "hindsight.gvarph.com" = {
+        forceSSL = true;
+        useACMEHost = "gvarph.com";
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:8437";
+          proxyWebsockets = true;
+        };
+      };
       "crowdsec.gvarph.com" = {
         forceSSL = true;
         useACMEHost = "gvarph.com";
@@ -619,6 +628,7 @@ in {
       domain = "auth.gvarph.com";
       virtualHosts."qbit.gvarph.com" = {};
       virtualHosts."hermes.gvarph.com" = {};
+      virtualHosts."hindsight.gvarph.com" = {};
       virtualHosts."hevy.gvarph.com" = {};
       virtualHosts."9router.gvarph.com" = {};
       virtualHosts."navidrome.gvarph.com" = {};
