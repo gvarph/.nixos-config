@@ -44,7 +44,12 @@ in {
   # Long-term memory through the self-hosted Hindsight server.
   services.hermes-agent = {
     extraPythonPackages = [hindsightClient];
-    settings.memory.provider = "hindsight";
+    settings.memory = {
+      provider = "hindsight";
+      # Built-in MEMORY.md / USER.md caps (defaults 2200 / 1375); full files reject new facts.
+      memory_char_limit = 3000;
+      user_char_limit = 1800;
+    };
   };
   # Memory providers are found by folder name, and extraPlugins links them as
   # nix-managed-<name>, so link it as plugins/hindsight like `hermes plugins install`.
