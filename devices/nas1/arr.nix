@@ -216,7 +216,7 @@ in {
       serviceConfig.Restart = "on-failure";
     };
 
-    # Last.fm-driven Lidarr suggestions; nginx lidify.gvarph.com -> :5000.
+    # Last.fm-driven Lidarr suggestions; nginx lidify.gvarph.com -> :5055 (5000 is the harmonia LAN cache).
     containers.lidify = {
       autoStart = true;
       unitConfig = guard;
@@ -234,7 +234,7 @@ in {
           };
         networks = [networks.servarr.ref];
         ip = "172.39.0.14";
-        publishPorts = ["127.0.0.1:5000:5000"];
+        publishPorts = ["127.0.0.1:5055:5000"];
         volumes = ["/flash/arr/lidify:/lidify/config:U"];
         # Only talks to Lidarr's API; its entrypoint chowns to PUID.
         userns = "auto:size=65536";

@@ -422,7 +422,7 @@ in {
         forceSSL = true;
         useACMEHost = "gvarph.com";
         locations."/" = {
-          proxyPass = "http://127.0.0.1:5000";
+          proxyPass = "http://127.0.0.1:5055";
           proxyWebsockets = true;
           extraConfig = ''
             add_header Strict-Transport-Security "max-age=63072000; preload" always;
