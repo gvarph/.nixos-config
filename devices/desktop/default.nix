@@ -142,7 +142,7 @@ in {
   };
 
   environment.systemPackages = with pkgs; [
-    nvtopPackages.amd
+    nvtop
     vulkan-tools
 
     rocmPackages.clr

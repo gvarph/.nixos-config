@@ -95,7 +95,7 @@ in {
     lm_sensors
     intel-gpu-tools
 
-    nvtopPackages.intel
+    nvtop
 
     audible-rs # Audible library downloads, see overlays/audible-rs.nix
   ];
