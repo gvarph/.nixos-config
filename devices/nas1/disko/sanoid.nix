@@ -17,6 +17,7 @@
     "rpool/flash/crowdsec-web-ui"
     "rpool/flash/immich"
     "rpool/flash/jellyfin"
+    "rpool/flash/karakeep"
     "rpool/flash/music-assistant"
     "rpool/flash/navidrome"
     "rpool/flash/ntfy"

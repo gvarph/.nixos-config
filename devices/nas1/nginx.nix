@@ -188,6 +188,19 @@ in {
           '';
         };
       };
+      # Karakeep: native Pocket ID login; extension and app use API keys.
+      "karakeep.gvarph.com" = {
+        forceSSL = true;
+        useACMEHost = "gvarph.com";
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:3010";
+          proxyWebsockets = true;
+          extraConfig = ''
+            client_max_body_size 100M;
+            add_header Strict-Transport-Security "max-age=63072000; preload" always;
+          '';
+        };
+      };
       "id.gvarph.com" = {
         forceSSL = true;
         useACMEHost = "gvarph.com";

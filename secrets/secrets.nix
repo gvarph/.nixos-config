@@ -84,6 +84,8 @@ in {
   "hindsight_env.age".publicKeys = [nas1];
   # Immich API key (asset.read and other reads, no writes) for the immich-places MCP.
   "immich_mcp_api_key.age".publicKeys = [nas1];
+  # Karakeep: Pocket ID OIDC client + DeepSeek API key.
+  "karakeep_env.age".publicKeys = [nas1];
   # crowdsec-web-ui: LAPI machine password (+ OIDC client once configured).
   "crowdsec-web-ui_env.age".publicKeys = [nas1];
   # LAN binary cache (modules/lan-cache.nix): each host's harmonia signing key.

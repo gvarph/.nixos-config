@@ -58,6 +58,7 @@ in {
     ./audiobookshelf.nix
     ./paperless.nix
     ./sparkyfitness.nix
+    ./karakeep.nix
     ./jellyfin.nix
     ./immich.nix
     ./ble-scale-sync.nix
