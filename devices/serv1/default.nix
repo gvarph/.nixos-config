@@ -12,6 +12,7 @@ in {
     # ../../default.nix already imports docker.nix
     (import ../../default.nix {inherit config pkgs inputs username;})
     ../../modules/nix-maintenance.nix
+    ../../modules/lan-cache.nix
     (import ../../modules/boot-systemd.nix {kernelPackages = pkgs.linuxPackages_latest;})
     ../../linux/features/kubernetes.nix
     # 9100 is taken by the k3s victoria-metrics stack's hostNetwork node exporter.

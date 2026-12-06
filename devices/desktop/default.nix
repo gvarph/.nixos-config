@@ -20,6 +20,7 @@ in {
     # retries, which covers the Steam Frame wireless adapter's link.
     (import ../../modules/push-metrics.nix {collectors = ["drm" "wifi"];})
     ../../modules/nix-maintenance.nix
+    ../../modules/lan-cache.nix
     (import ../../modules/boot-systemd.nix {kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;})
     # The installer's encrypted swap partition (nvme0n1p3, ~34G > RAM).
     (import ../../modules/hibernation.nix {

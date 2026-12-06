@@ -74,6 +74,7 @@ in {
     # ../../default.nix already imports docker.nix
     (import ../../default.nix {inherit config pkgs inputs username;})
     ../../modules/nix-maintenance.nix
+    ../../modules/lan-cache.nix
     (import ../../modules/boot-systemd.nix {
       kernelPackages =
         if kernelNeedsPin
