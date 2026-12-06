@@ -1,6 +1,6 @@
 {lib, ...}: let
   # Loopback MCP units (mcp-victoria.nix, fitness-mcp.nix) Hermes connects to.
-  localUnits = ["mcp-victoriametrics.service" "mcp-victorialogs.service" "garmin-mcp.service" "hevy-mcp.service" "qbittorrent-mcp.service" "unifi-mcp.service" "immich-places-mcp.service"];
+  localUnits = ["mcp-victoriametrics.service" "mcp-victorialogs.service" "garmin-mcp.service" "hevy-mcp.service" "qbittorrent-mcp.service" "unifi-mcp.service" "immich-places-mcp.service" "karakeep-mcp.service"];
 in {
   # All of Hermes's MCP servers. Read tools only, each by explicit allowlist
   # (write tools are added only on request), except Hermes's own AgentMail inbox.
@@ -86,6 +86,26 @@ in {
       unifi.url = "http://127.0.0.1:8435/mcp";
       # Photo locations from Immich (immich-mcp.nix); every tool is read-only.
       immich.url = "http://127.0.0.1:8438/mcp";
+      # Bookmarks (karakeep-mcp.nix); read tools only.
+      karakeep = {
+        url = "http://127.0.0.1:8439/mcp";
+        tools.include = [
+          "search-bookmarks"
+          "get-bookmark"
+          "get-bookmark-content"
+          "get-bookmark-lists"
+          "get-asset"
+          "get-tags"
+          "get-tag"
+          "get-tag-bookmarks"
+          "get-lists"
+          "get-list"
+          "get-list-bookmarks"
+          "list-highlights"
+          "get-bookmark-highlights"
+          "get-highlight"
+        ];
+      };
       # Trek: plain OAuth (dynamic client registration), all tools; the scopes
       # approved on Trek's consent page decide what it may do. One-time login
       # as hermes: `hermes mcp login trek`.
