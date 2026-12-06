@@ -36,6 +36,9 @@
     mode = "local_external";
     api_url = "http://127.0.0.1:8436"; # devices/nas1/hindsight.nix
     bank_id = "hermes";
+    # Recall returns the least-bad memories even when none is relevant; a floor
+    # drops those. Kept low so real recalls survive; raise if junk still shows.
+    recall_min_scores = {reranker = 0.15;};
   });
 in {
   # Long-term memory through the self-hosted Hindsight server.
