@@ -56,6 +56,8 @@ in {
           BROWSER_IDLE_TIMEOUT_MS = "300000";
           MAX_SESSIONS = "4";
           MAX_TABS_GLOBAL = "12";
+          # Image default is a 128 MB Node heap; the server OOM-aborted under load.
+          MAX_OLD_SPACE_SIZE = "1024";
         };
         # `sh -c` as PID 1 ignores SIGTERM; an init forwards it (else 10 s then SIGKILL).
         runInit = true;
