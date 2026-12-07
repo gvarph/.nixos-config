@@ -55,6 +55,15 @@ in {
       # User plugins are opt-in. Each extraPlugins derivation is named after its
       # plugin, so everything Nix links is enabled.
       plugins.enabled = map lib.getName cfg.extraPlugins;
+      # Incoming HMAC-signed webhooks (e.g. changedetection). Loopback only; nginx in front if outside senders need it.
+      platforms.webhook = {
+        enabled = true;
+        # Under extra: the `hermes webhook` CLI only reads route URLs from there.
+        extra = {
+          host = "127.0.0.1";
+          port = 8644;
+        };
+      };
       # DeepSeek V4.1 Flash on DeepSeek's own API. Native providers handle V4's
       # thinking toggle. Explicit base_url, so no leftover value in the
       # deep-merged config.yaml applies.
