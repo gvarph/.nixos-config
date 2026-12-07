@@ -73,6 +73,12 @@ in {
           ServerAliveInterval = 30;
         };
 
+        # Azure DevOps has no post-quantum KEX yet; nothing we can do about it,
+        # so silence just that warning instead of every git fetch printing it.
+        "ssh.dev.azure.com" = {
+          WarnWeakCrypto = "no-pq-kex";
+        };
+
         # Rendered last, after every specific block, so the entries above win
         # where they overlap.
         "*" = {
