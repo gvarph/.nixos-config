@@ -56,8 +56,7 @@ in {
       tree-sitter
       taplo
       # Python stuff
-      # pyright
-      basedpyright
+      ty
       ruff
       rust-analyzer
       yaml-language-server

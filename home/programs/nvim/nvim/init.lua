@@ -34,7 +34,7 @@ local lsps = {
 	"terraformls", -- Terraform
 	"tinymist", -- Typst
 	"yamlls", -- Yaml
-	"basedpyright", -- Python
+	"ty", -- Python
 	"ruff", -- Python
 }
 

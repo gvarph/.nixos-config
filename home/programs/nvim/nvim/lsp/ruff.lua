@@ -12,7 +12,7 @@ return {
 
 				-- Only apply to the ruff client
 				if attached_client and attached_client.name == "ruff" then
-					-- Disable hover in favor of Pyright
+					-- Disable hover in favor of ty
 					attached_client.server_capabilities.hoverProvider = false
 
 					-- Create ruff commands
