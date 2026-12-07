@@ -88,6 +88,8 @@ in {
   "karakeep_env.age".publicKeys = [nas1];
   # Karakeep API key for the Hermes MCP (read tools only, see modules/hermes/mcp.nix).
   "karakeep_mcp_env.age".publicKeys = [nas1];
+  # changedetection.io MCP access token for Hermes (CHANGEDETECTION_MCP_TOKEN).
+  "changedetection_mcp_env.age".publicKeys = [nas1];
   # crowdsec-web-ui: LAPI machine password (+ OIDC client once configured).
   "crowdsec-web-ui_env.age".publicKeys = [nas1];
   # LAN binary cache (modules/lan-cache.nix): each host's harmonia signing key.

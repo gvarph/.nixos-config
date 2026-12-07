@@ -201,6 +201,15 @@ in {
           '';
         };
       };
+      # changedetection.io has no login of its own here; oauth2-proxy is the gate.
+      "changedetection.gvarph.com" = {
+        forceSSL = true;
+        useACMEHost = "gvarph.com";
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:5080";
+          proxyWebsockets = true;
+        };
+      };
       "id.gvarph.com" = {
         forceSSL = true;
         useACMEHost = "gvarph.com";
@@ -642,6 +651,7 @@ in {
       virtualHosts."qbit.gvarph.com" = {};
       virtualHosts."hermes.gvarph.com" = {};
       virtualHosts."hindsight.gvarph.com" = {};
+      virtualHosts."changedetection.gvarph.com" = {};
       virtualHosts."hevy.gvarph.com" = {};
       virtualHosts."9router.gvarph.com" = {};
       virtualHosts."navidrome.gvarph.com" = {};

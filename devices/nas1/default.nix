@@ -59,6 +59,7 @@ in {
     ./paperless.nix
     ./sparkyfitness.nix
     ./karakeep.nix
+    ./changedetection.nix
     ./jellyfin.nix
     ./immich.nix
     ./ble-scale-sync.nix

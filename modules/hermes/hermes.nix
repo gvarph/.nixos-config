@@ -37,6 +37,11 @@ in {
     file = ../../secrets/treg_env.age;
     owner = "hermes";
   };
+  # CHANGEDETECTION_MCP_TOKEN for the changedetection MCP server (mcp.nix).
+  age.secrets.changedetection_mcp_env = {
+    file = ../../secrets/changedetection_mcp_env.age;
+    owner = "hermes";
+  };
 
   # The agent runs natively as the unprivileged `hermes` user; its shell /
   # Python commands run in the podman sandbox (sandbox.nix).
@@ -45,7 +50,7 @@ in {
     package = inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default.override {inherit version;};
     inherit stateDir;
     workingDirectory = "${stateDir}/workspace";
-    environmentFiles = [config.age.secrets.hermes_env.path config.age.secrets.treg_env.path];
+    environmentFiles = [config.age.secrets.hermes_env.path config.age.secrets.treg_env.path config.age.secrets.changedetection_mcp_env.path];
     settings = {
       # User plugins are opt-in. Each extraPlugins derivation is named after its
       # plugin, so everything Nix links is enabled.
@@ -129,6 +134,7 @@ in {
     restartTriggers = [
       config.age.secrets.hermes_env.file
       config.age.secrets.treg_env.file
+      config.age.secrets.changedetection_mcp_env.file
       cfg.extraPlugins
       (builtins.toJSON cfg.settings)
       (builtins.toJSON cfg.environment)
