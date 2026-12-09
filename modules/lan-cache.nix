@@ -4,8 +4,8 @@
 # again from the internet (or rebuilt).
 #
 # Peers only have what their own systems use; anything missing falls through
-# to cache.nixos.org and the other caches. Offline peers cost connect-timeout
-# once, then Nix skips them for the rest of the run.
+# to cache.nixos.org and the other caches. An offline peer costs one connect-timeout
+# and a warning, then Nix skips it for 60s.
 {
   config,
   lib,
@@ -42,7 +42,8 @@ in {
   '';
 
   nix.settings = {
-    extra-substituters = map (name: "http://${name}:${toString port}") (lib.attrNames others);
+    # One attempt per peer: an offline one fails fast instead of 5 retries per path.
+    extra-substituters = map (name: "http://${name}:${toString port}?retry-attempts=1") (lib.attrNames others);
     extra-trusted-public-keys = lib.attrValues others;
     # A sleeping peer must not stall every update.
     connect-timeout = 2;
