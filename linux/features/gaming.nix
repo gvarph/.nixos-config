@@ -46,45 +46,66 @@
       exec gamescope "''${args[@]}"
     fi
   '';
-  # Steam launch-option helper for PoE: `with-apt %command%` runs the game
-  # with Awakened PoE Trade as a sidecar that lives and dies with it.
-  #  - APT starts only once the actual game window exists (matching by the
-  #    steam_app class — the Steam client window is also titled "Path of
-  #    Exile", and APT started before the game has been seen to hold a
+  # Steam launch-option helpers for PoE: `with-apt %command%` (PoE 1, Awakened
+  # PoE Trade) and `with-ee2 %command%` (PoE 2, Exiled Exchange 2) run the
+  # game with its trade overlay as a sidecar that lives and dies with it.
+  #  - The overlay starts only once the actual game window exists (matching
+  #    by the steam_app class — the Steam client window is also titled "Path
+  #    of Exile", and APT started before the game has been seen to hold a
   #    stale keyboard map and inject wrong keys).
-  #  - APT must not inherit Steam's library env: the ubuntu12 runtime's
-  #    libnss3 is too old for its Electron and crashes it on startup.
-  #  - When the game exits, APT is killed.
-  with-apt = pkgs.writeShellScriptBin "with-apt" ''
-    apt_job=
-    # Skip the sidecar if an APT instance already runs (Electron enforces a
-    # single instance anyway; don't adopt or kill one we didn't start).
-    if ! pgrep -f 'awakened-poe-[t]rade-[0-9.]*-extracted/awakened-poe-trade' >/dev/null 2>&1; then
-      # setsid: own process group, so the whole Electron tree can be killed
-      # as a group when the game exits.
-      ${pkgs.util-linux}/bin/setsid bash -c '
-        for _ in $(seq 1 180); do
-          ${pkgs.xdotool}/bin/xdotool search --class steam_app_238960 >/dev/null 2>&1 && break
+  #  - The overlay must not inherit Steam's library env: the ubuntu12
+  #    runtime's libnss3 is too old for its Electron and crashes it on startup.
+  #  - When the game exits, the overlay is killed.
+  mkTradeSidecar = {
+    name, # launcher command
+    exe, # overlay executable (store path)
+    appId, # Steam app id of the game
+    # pgrep -f pattern for a running instance; the [x] keeps pgrep from
+    # matching its own command line.
+    pattern,
+  }:
+    pkgs.writeShellScriptBin name ''
+      sidecar_job=
+      # Skip the sidecar if an instance already runs (Electron enforces a
+      # single instance anyway; don't adopt or kill one we didn't start).
+      if ! pgrep -f '${pattern}' >/dev/null 2>&1; then
+        # setsid: own process group, so the whole Electron tree can be killed
+        # as a group when the game exits.
+        ${pkgs.util-linux}/bin/setsid bash -c '
+          for _ in $(seq 1 180); do
+            ${pkgs.xdotool}/bin/xdotool search --class steam_app_${appId} >/dev/null 2>&1 && break
+            sleep 1
+          done
+          exec env -u LD_LIBRARY_PATH -u LD_PRELOAD \
+            ${exe}
+        ' &
+        sidecar_job=$!
+      fi
+      gamemoderun "$@"
+      status=$?
+      if [ -n "$sidecar_job" ]; then
+        # APT ignores SIGTERM, so give it a short grace then SIGKILL the group.
+        kill -TERM -- "-$sidecar_job" 2>/dev/null
+        for _ in 1 2 3; do
+          kill -0 "$sidecar_job" 2>/dev/null || break
           sleep 1
         done
-        exec env -u LD_LIBRARY_PATH -u LD_PRELOAD \
-          ${pkgs.awakened-poe-trade}/bin/awakened-poe-trade
-      ' &
-      apt_job=$!
-    fi
-    gamemoderun "$@"
-    status=$?
-    if [ -n "$apt_job" ]; then
-      # APT ignores SIGTERM, so give it a short grace then SIGKILL the group.
-      kill -TERM -- "-$apt_job" 2>/dev/null
-      for _ in 1 2 3; do
-        kill -0 "$apt_job" 2>/dev/null || break
-        sleep 1
-      done
-      kill -KILL -- "-$apt_job" 2>/dev/null
-    fi
-    exit $status
-  '';
+        kill -KILL -- "-$sidecar_job" 2>/dev/null
+      fi
+      exit $status
+    '';
+  with-apt = mkTradeSidecar {
+    name = "with-apt";
+    exe = "${pkgs.awakened-poe-trade}/bin/awakened-poe-trade";
+    appId = "238960";
+    pattern = "awakened-poe-[t]rade-[0-9.]*-extracted/awakened-poe-trade";
+  };
+  with-ee2 = mkTradeSidecar {
+    name = "with-ee2";
+    exe = "${pkgs.exiled-exchange-2}/bin/exiled-exchange-2";
+    appId = "2694490";
+    pattern = "exiled-exchange-[2]-[0-9.]*-extracted/exiled-exchange-2";
+  };
 in {
   # Steam's gamescope micro-compositor session.
   # (Merges with the main programs.steam block in the host config.)
@@ -114,6 +135,7 @@ in {
     gamescope-run
     gamescope-wsi # HDR won't work without this
     with-apt
+    with-ee2
     mangohud # FPS/temp/usage overlay; run with `mangohud %command%`
     protonplus
   ];
