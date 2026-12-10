@@ -80,6 +80,7 @@
     # Define all overlays in one place
     overlays = [
       (import ./overlays/awakened-poe-trade.nix)
+      (import ./overlays/exiled-exchange-2.nix)
       (import ./overlays/mcp-servers.nix)
       (import ./overlays/fitness-mcp.nix)
       (import ./overlays/crowdsec-lua-bouncer.nix)

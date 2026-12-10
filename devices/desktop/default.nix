@@ -156,6 +156,7 @@ in {
 
     rocmPackages.clr
     awakened-poe-trade
+    exiled-exchange-2
     frame-control
 
     android-tools
