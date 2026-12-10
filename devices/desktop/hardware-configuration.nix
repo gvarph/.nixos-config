@@ -26,6 +26,17 @@
     device = "/dev/disk/by-uuid/10d76de3-6728-4947-9d50-923b9fca4ef7";
     # Enable TPM2 auto-unlock
     crypttabExtraOpts = ["tpm2-device=auto"];
+    # Pass TRIM through to the SSD; without it fstrim.timer is a no-op and the
+    # DRAM-less SN550 treats nearly every block as live.
+    allowDiscards = true;
+    # Skip dm-crypt's kcryptd queues so other I/O doesn't wait behind bulk writes.
+    bypassWorkqueues = true;
+  };
+
+  # Same for the hibernation swap partition (declared in modules/hibernation.nix).
+  boot.initrd.luks.devices."luks-5f00d327-44e5-4daf-8e76-7ca3f7b90516" = {
+    allowDiscards = true;
+    bypassWorkqueues = true;
   };
 
   fileSystems."/boot" = {
