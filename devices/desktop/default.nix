@@ -35,6 +35,11 @@ in {
   # slowly; with 32G of RAM, keep game and desktop memory resident.
   boot.kernel.sysctl."vm.swappiness" = 10;
 
+  # /tmp is on disk. nh leaves its build `result` links there, and they are
+  # GC roots; the weekly GC keeps reading them, so systemd-tmpfiles' 10-day
+  # age cleanup never sees them as old, and they pinned old systems for months.
+  boot.tmp.cleanOnBoot = true;
+
   networking.hostName = "desktop";
   networking.networkmanager.enable = true;
   # Keep Wi-Fi adapters awake: power saving adds latency spikes to VR
