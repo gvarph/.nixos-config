@@ -31,6 +31,10 @@ in {
   # Default shader cache is 1G, which thrashes with big Vulkan titles.
   environment.sessionVariables.MESA_SHADER_CACHE_MAX_SIZE = "16G";
 
+  # Swap is a LUKS partition on the system SSD, so swapped-out pages come back
+  # slowly; with 32G of RAM, keep game and desktop memory resident.
+  boot.kernel.sysctl."vm.swappiness" = 10;
+
   networking.hostName = "desktop";
   networking.networkmanager.enable = true;
   # Keep Wi-Fi adapters awake: power saving adds latency spikes to VR
