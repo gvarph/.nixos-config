@@ -62,7 +62,9 @@ hl.window_rule({
 	center = true,
 })
 
--- Awakened PoE Trade: floating overlay with no chrome or effects.
+-- Awakened PoE Trade (PoE 1) and Exiled Exchange 2 (its PoE 2 fork):
+-- floating overlay with no chrome or effects. Without no_blur the
+-- transparent full-monitor window blurs the whole game behind it.
 -- Load-bearing effects:
 -- - no_initial_focus: the overlay is an invisible window covering the
 --   whole game monitor, mapped each time the game gains focus. Without
@@ -78,7 +80,7 @@ hl.window_rule({
 --   unless pinned (pinned floats render above fullscreen).
 hl.window_rule({
 	name = "apt-rule",
-	match = { class = "^(awakened-poe-trade|Awakened-poe-trade)$" },
+	match = { class = "^(awakened-poe-trade|Awakened-poe-trade|exiled-exchange-2)$" },
 	workspace = "2 silent",
 
 	float = true,
