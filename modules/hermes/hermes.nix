@@ -101,18 +101,6 @@ in {
         compression = followMain {max_concurrency = 2;};
         title_generation = followMain {};
       };
-      # Voice notes transcribed on nas1 (faster-whisper); nothing leaves the box.
-      stt = {
-        enabled = true;
-        provider = "local";
-        language = ""; # auto-detect (default would force English)
-        echo_transcripts = false; # don't post transcripts back into chats
-        local = {
-          model = "large-v3-turbo";
-          device = "cpu";
-          compute_type = "int8";
-        };
-      };
       dashboard = {
         public_url = "https://hermes.gvarph.com";
         oauth = {

@@ -27,3 +27,6 @@ result-*
 
 # Local scratch secrets (never committed)
 .env
+
+# Python bytecode
+__pycache__/
