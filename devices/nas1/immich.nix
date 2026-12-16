@@ -8,9 +8,8 @@
   # podman's health-on-failure plus systemd restarts replace autoheal.
   virtualisation.quadlet = let
     inherit (config.virtualisation.quadlet) networks volumes;
-    version = "v3.4.2";
-    # No v3.4.2-openvino image was published; 3.4.1 ML works with the 3.4.2 server.
-    mlVersion = "v3.4.1";
+    version = "v3.4.3"; # CVE fix: RCE via exiftool on upload
+    mlVersion = version;
     guard = {
       After = ["zfs-mount.service"];
       # Never write state into rpool/root if the datasets are missing.
