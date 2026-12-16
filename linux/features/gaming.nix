@@ -107,6 +107,10 @@
     pattern = "exiled-exchange-[2]-[0-9.]*-extracted/exiled-exchange-2";
   };
 in {
+  # APT bundles an EOL Electron and has no working alternative yet (see
+  # overlays/awakened-poe-trade.nix). Bump the version here when nixpkgs does.
+  nixpkgs.config.permittedInsecurePackages = ["awakened-poe-trade-3.30.103"];
+
   # Steam's gamescope micro-compositor session.
   # (Merges with the main programs.steam block in the host config.)
   programs.steam.gamescopeSession.enable = true;

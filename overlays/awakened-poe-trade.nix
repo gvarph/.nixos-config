@@ -1,10 +1,8 @@
-# awakened-poe-trade: run the upstream AppImage with its bundled Electron
-# instead of nixpkgs' build, which re-wraps app.asar on the system `electron`.
-# APT 3.29.x ships Electron 40; on Electron 44+ its clipboard handling breaks
-# (price check copies the item but never opens the popup):
+# awakened-poe-trade: the upstream AppImage with its bundled Electron, as in
+# nixpkgs, plus the runtime flags below. Newer Electrons break its clipboard:
 # https://github.com/SnosMe/awakened-poe-trade/issues/1970
-# Pinning nixpkgs' electron_40 instead would need permittedInsecurePackages
-# (EOL), whereas the AppImage is exactly what upstream tests.
+# The bundled Electron 40 is EOL, so nixpkgs marks the package insecure; it is
+# permitted (by exact version) in linux/features/gaming.nix.
 #
 # It must also run under XWayland, not native Wayland — its input engine
 # (libuiohook) is X11-only. The AppImage's AppRun normally injects
@@ -23,7 +21,7 @@
 # than a local package definition.
 final: prev: let
   inherit (prev.awakened-poe-trade) pname version src;
-  contents = prev.awakened-poe-trade.passthru.appImageContents;
+  contents = final.appimageTools.extract {inherit pname version src;};
 in {
   awakened-poe-trade = final.appimageTools.wrapType2 {
     inherit pname version src;
