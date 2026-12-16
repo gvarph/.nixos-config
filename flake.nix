@@ -107,13 +107,17 @@
           agenix.nixosModules.default
           disko.nixosModules.disko
           ./devices/${hostname}
-          {
+          ({pkgs, ...}: {
+            # Secrets are encrypted to ssh-ed25519 keys, which can't be post-quantum; drop age's per-file warning.
+            age.ageBin = toString (pkgs.writeShellScript "age-quiet" ''
+              AGE_PQC_WARNINGS=SILENCE_I_KNOW_ITS_NOT_SAFE exec ${pkgs.age}/bin/age "$@"
+            '');
             nixpkgs.overlays = overlays;
             home-manager.extraSpecialArgs = {inherit inputs;};
             home-manager.users.gvarph.imports = [catppuccin.homeModules.catppuccin];
             catppuccin.enable = true;
             catppuccin.autoEnable = true;
-          }
+          })
         ];
       };
   in {
