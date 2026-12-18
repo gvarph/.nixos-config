@@ -5,8 +5,6 @@
   inputs,
   ...
 }: let
-  username = "gvarph";
-
   zfsCompatibleKernelPackages =
     lib.filterAttrs (
       name: kernelPackages:
@@ -28,8 +26,8 @@
   # 7.2 gets no more fixes, so this is only a bridge until ZFS 2.4.5 (7.3 support,
   # openzfs/zfs#19838) reaches nixpkgs. Then the pin stops applying and a rebuild
   # prints a warning. Then delete: `pinnedKernelPackage`, `kernelNeedsPin`, the
-  # warning below, and `nixpkgs-linux-7-2` in flake.nix; pass `latestKernelPackage`
-  # to boot-systemd.nix again.
+  # warning below, and `nixpkgs-linux-7-2` in flake.nix; set boot.kernelPackages
+  # to `latestKernelPackage` again.
   pinnedKernelPackage = inputs.nixpkgs-linux-7-2.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_7_2;
   # False once our own nixpkgs has a ZFS-compatible kernel newer than the pin.
   kernelNeedsPin = lib.versionOlder latestKernelPackage.kernel.version pinnedKernelPackage.kernel.version;
@@ -75,17 +73,17 @@ in {
     ../../modules/hermes
 
     # ../../default.nix already imports docker.nix
-    (import ../../default.nix {inherit config pkgs inputs username;})
+    ../../default.nix
     ../../modules/nix-maintenance.nix
     ../../modules/lan-cache.nix
-    (import ../../modules/boot-systemd.nix {
-      kernelPackages =
-        if kernelNeedsPin
-        then pinnedKernelPackage
-        else latestKernelPackage;
-    })
+    ../../modules/boot-systemd.nix
     #../../linux/features/kubernetes.nix
   ];
+
+  boot.kernelPackages =
+    if kernelNeedsPin
+    then pinnedKernelPackage
+    else latestKernelPackage;
 
   networking.hostName = "nas1";
   networking.networkmanager.enable = true;

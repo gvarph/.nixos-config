@@ -1,8 +1,18 @@
 # Automatic Nix garbage collection and store optimization
-{...}: {
-  nix = {
+{
+  config,
+  lib,
+  ...
+}: {
+  options.my.nixMaintenance.optimise = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = "Run the nightly nix-optimise timer.";
+  };
+
+  config.nix = {
     optimise = {
-      automatic = true;
+      automatic = config.my.nixMaintenance.optimise;
       dates = ["03:45"];
     };
     gc = {

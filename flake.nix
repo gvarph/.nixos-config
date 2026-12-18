@@ -77,6 +77,8 @@
     nixpkgs,
     ...
   } @ inputs: let
+    username = "gvarph";
+
     # Define all overlays in one place
     overlays = [
       (import ./overlays/awakened-poe-trade.nix)
@@ -100,7 +102,7 @@
     # Helper to create NixOS configurations
     mkNixos = hostname:
       nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
+        specialArgs = {inherit inputs username;};
         modules = [
           home-manager.nixosModules.default
           catppuccin.nixosModules.catppuccin
@@ -113,8 +115,8 @@
               AGE_PQC_WARNINGS=SILENCE_I_KNOW_ITS_NOT_SAFE exec ${pkgs.age}/bin/age "$@"
             '');
             nixpkgs.overlays = overlays;
-            home-manager.extraSpecialArgs = {inherit inputs;};
-            home-manager.users.gvarph.imports = [catppuccin.homeModules.catppuccin];
+            home-manager.extraSpecialArgs = {inherit inputs username;};
+            home-manager.users.${username}.imports = [catppuccin.homeModules.catppuccin];
             catppuccin.enable = true;
             catppuccin.autoEnable = true;
           })
@@ -129,14 +131,15 @@
 
     #darwin-rebuild switch --flake .#mba --show-trace
     darwinConfigurations."mba" = nix-darwin.lib.darwinSystem {
-      specialArgs = inputs;
+      specialArgs = inputs // {inherit username;};
 
       modules = [
         ./devices/mba
         home-manager.darwinModules.home-manager
         {
           nixpkgs.overlays = overlays;
-          home-manager.users.gvarph.imports = [catppuccin.homeModules.catppuccin];
+          home-manager.extraSpecialArgs = {inherit inputs username;};
+          home-manager.users.${username}.imports = [catppuccin.homeModules.catppuccin];
         }
       ];
     };

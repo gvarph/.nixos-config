@@ -4,10 +4,9 @@
   pkgs,
   inputs,
   config,
+  username,
   ...
-}: let
-  username = "gvarph";
-in {
+}: {
   nixpkgs.config.allowUnfree = true;
 
   # We use Homebrew to install impure software only (Mac Apps)
@@ -15,11 +14,7 @@ in {
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
-  home-manager.users.${username} = {
-    imports = [
-      (import ../../home {inherit config pkgs username inputs;})
-    ];
-  };
+  home-manager.users.${username}.imports = [../../home];
 
   users.users.${username} = {
     description = "Filip Krul";

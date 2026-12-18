@@ -1,8 +1,6 @@
 {
-  config,
   pkgs,
   username,
-  inputs,
   ...
 }: {
   home.username = username;

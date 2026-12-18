@@ -2,7 +2,6 @@
   config,
   pkgs,
   username,
-  inputs,
   ...
 }: {
   imports = [
@@ -63,10 +62,8 @@
   home-manager.users.${username} = {
     # home.enableNixpkgsReleaseCheck = false;
 
-    imports = [
-      # set user and enable home-manager
-      (import ./home {inherit config pkgs inputs username;})
-    ];
+    # set user and enable home-manager
+    imports = [./home];
   };
 
   programs.fish.enable = true;

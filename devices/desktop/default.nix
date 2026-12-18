@@ -3,30 +3,33 @@
   lib,
   pkgs,
   inputs,
+  username,
   ...
-}: let
-  username = "gvarph";
-in {
+}: {
   imports = [
     ./hardware-configuration.nix
     ./audio.nix
 
-    (import ../../default.nix {inherit config pkgs inputs username;})
-    (import ../../home/ui {inherit pkgs username;})
+    ../../default.nix
+    ../../home/ui
     ../../linux/fonts.nix
     ../../linux/features/gaming.nix
-    (import ./steamvr-exporter.nix {inherit username;})
-    # drm: amdgpu busy % and VRAM; wifi: per-station signal, bitrate and
-    # retries, which covers the Steam Frame wireless adapter's link.
-    (import ../../modules/push-metrics.nix {collectors = ["drm" "wifi"];})
+    ./steamvr-exporter.nix
+    ../../modules/push-metrics.nix
     ../../modules/nix-maintenance.nix
     ../../modules/lan-cache.nix
-    (import ../../modules/boot-systemd.nix {kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;})
-    # The installer's encrypted swap partition (nvme0n1p3, ~34G > RAM).
-    (import ../../modules/hibernation.nix {
-      luksPartitionUuid = "5f00d327-44e5-4daf-8e76-7ca3f7b90516";
-    })
+    ../../modules/boot-systemd.nix
+    ../../modules/hibernation.nix
   ];
+
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+
+  # drm: amdgpu busy % and VRAM; wifi: per-station signal, bitrate and
+  # retries, which covers the Steam Frame wireless adapter's link.
+  my.pushMetrics.collectors = ["drm" "wifi"];
+
+  # The installer's encrypted swap partition (nvme0n1p3, ~34G > RAM).
+  my.hibernation.luksPartitionUuid = "5f00d327-44e5-4daf-8e76-7ca3f7b90516";
 
   # Default shader cache is 1G, which thrashes with big Vulkan titles.
   environment.sessionVariables.MESA_SHADER_CACHE_MAX_SIZE = "16G";
@@ -60,7 +63,7 @@ in {
   # The optimise timer is Persistent, so on a desktop that's off at 03:45 it runs
   # right after boot; the cgroup writeback inode switch it leaves behind pins
   # kworkers at 100% and freezes the desktop for ~40 min.
-  nix.optimise.automatic = lib.mkForce false;
+  my.nixMaintenance.optimise = false;
 
   # Framebuffer resolution for console (fixes small quadrant issue on 4K)
   boot.kernelParams = ["video=3840x2160@60"];

@@ -1,7 +1,8 @@
-{username}: {
+{
   config,
   lib,
   pkgs,
+  username,
   ...
 }: {
   # SteamVR frame timing + Steam Link stream health, pushed to VictoriaMetrics
