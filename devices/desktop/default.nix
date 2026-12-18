@@ -11,7 +11,6 @@
     ./audio.nix
 
     ../../modules/common.nix
-    ../../home/ui
     ../../linux/fonts.nix
     ../../linux/features/docker.nix
     ../../linux/features/gaming.nix
@@ -139,10 +138,13 @@
     dedicatedServer.openFirewall = true;
   };
 
-  # SteamVR as the OpenXR runtime (wiki.nixos.org/wiki/VR); without it OpenXR games exit at launch.
-  # Absolute library_path: SteamVR's own manifest uses a relative one that breaks when symlinked.
-  # force: SteamVR re-registers itself as a symlink here on launch, which would otherwise block activation.
   home-manager.users.${username} = {config, ...}: {
+    # The graphical session and desktop apps; the other hosts are headless.
+    imports = [../../home/ui];
+
+    # SteamVR as the OpenXR runtime (wiki.nixos.org/wiki/VR); without it OpenXR games exit at launch.
+    # Absolute library_path: SteamVR's own manifest uses a relative one that breaks when symlinked.
+    # force: SteamVR re-registers itself as a symlink here on launch, which would otherwise block activation.
     xdg.configFile."openxr/1/active_runtime.json".force = true;
     xdg.configFile."openxr/1/active_runtime.json".text = builtins.toJSON {
       file_format_version = "1.0.0";
