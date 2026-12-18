@@ -93,16 +93,6 @@ hl.window_rule({
 	no_follow_mouse = true,
 })
 
--- Blur the rofi launcher so it matches the window blur; no animation, so
--- the launcher snaps instead of animating its resize as you type
-hl.layer_rule({
-	name = "rofi",
-	match = { namespace = "rofi" },
-	blur = true,
-	ignore_alpha = 0.5,
-	no_anim = true,
-})
-
 -- Screenshot overlays: slurp's selection must not fade out into the
 -- capture, and the wayfreeze overlay should snap in
 hl.layer_rule({

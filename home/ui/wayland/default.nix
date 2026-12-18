@@ -16,7 +16,7 @@
   imports = [
     ./hyprland
     ./waybar
-    ./rofi.nix
+    ./launcher
     ./hypridle
     ./hyprlock
     ./polkit

@@ -6,7 +6,6 @@ hl.on("hyprland.start", function()
 	-- the 0.57 / systemd 262 / uwsm 0.27.2 update nothing else exports it.
 	hl.exec_cmd("uwsm finalize")
 	hl.exec_cmd("uwsm app -- waybar")
-	-- Clipboard history daemon
-	hl.exec_cmd("wl-paste --type text --watch cliphist store")
-	hl.exec_cmd("wl-paste --type image --watch cliphist store")
+	-- The launcher and clipboard history start from launcher.lua
+	-- (home/ui/wayland/launcher).
 end)

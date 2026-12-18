@@ -61,6 +61,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Look launcher: only its home-manager module (programs.lookapp) is used.
+    # The package itself comes from nixpkgs (home/ui/wayland/launcher/look.nix),
+    # which is cached and built against our Mesa — the flake's own build pins
+    # its own nixpkgs, and a driver newer than that fails with EGL_BAD_PARAMETER.
+    look = {
+      url = "github:kunkka19xx/look";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     claude-code.url = "github:sadjow/claude-code-nix";
 
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
