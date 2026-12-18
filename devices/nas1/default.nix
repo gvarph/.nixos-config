@@ -72,8 +72,8 @@ in {
 
     ../../modules/hermes
 
-    # ../../default.nix already imports docker.nix
-    ../../default.nix
+    # ../../modules/common.nix already imports docker.nix
+    ../../modules/common.nix
     ../../modules/nix-maintenance.nix
     ../../modules/lan-cache.nix
     ../../modules/boot-systemd.nix

@@ -1,3 +1,4 @@
+# Settings shared by every NixOS host.
 {
   config,
   pkgs,
@@ -6,15 +7,15 @@
 }: {
   imports = [
     # set locale
-    ./linux/locale.nix
+    ../linux/locale.nix
 
     # set up ssh server
-    ./linux/features/ssh.nix
+    ../linux/features/ssh.nix
 
-    ./linux/features/docker.nix
+    ../linux/features/docker.nix
 
     # Set up age secret key
-    ./secrets/age.nix
+    ../secrets/age.nix
   ];
 
   # Enable flake support
@@ -33,7 +34,7 @@
   # User password lives in an agenix secret so the hash isn't world-readable
   # via the nix store / git. To change it: mkpasswd -m sha-512, then re-encrypt
   # with agenix -e gvarph_password.age (recipients in secrets/secrets.nix).
-  age.secrets.gvarph_password.file = ./secrets/gvarph_password.age;
+  age.secrets.gvarph_password.file = ../secrets/gvarph_password.age;
 
   users.mutableUsers = false;
   users.users.${username} = {
@@ -45,7 +46,7 @@
     home = "/home/${username}";
     hashedPasswordFile = config.age.secrets.gvarph_password.path;
 
-    openssh.authorizedKeys.keys = import ./ssh_keys.nix;
+    openssh.authorizedKeys.keys = import ../ssh_keys.nix;
   };
 
   programs.nix-ld.enable = true;
@@ -63,7 +64,7 @@
     # home.enableNixpkgsReleaseCheck = false;
 
     # set user and enable home-manager
-    imports = [./home];
+    imports = [../home];
   };
 
   programs.fish.enable = true;

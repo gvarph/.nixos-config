@@ -10,7 +10,7 @@
     ./hardware-configuration.nix
     ./audio.nix
 
-    ../../default.nix
+    ../../modules/common.nix
     ../../home/ui
     ../../linux/fonts.nix
     ../../linux/features/gaming.nix
