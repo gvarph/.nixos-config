@@ -42,8 +42,10 @@
   programs.nh = {
     enable = true;
     flake = "/home/gvarph/.nixos-config/";
+    # NixOS hosts clean up system-wide (modules/nix-maintenance.nix). The Mac
+    # has no such job, so it keeps the per-user one.
     clean = {
-      enable = true;
+      enable = pkgs.stdenv.hostPlatform.isDarwin;
       extraArgs = "--keep 5 --keep-since 30d";
     };
   };
