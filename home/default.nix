@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   username,
   ...
@@ -9,6 +10,8 @@
   catppuccin.autoEnable = true;
   programs.home-manager.enable = true;
   imports = [
+    inputs.catppuccin.homeModules.catppuccin
+
     ./shell/fish.nix
 
     ./shell/starship.nix

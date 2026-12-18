@@ -125,7 +125,6 @@
             '');
             nixpkgs.overlays = overlays;
             home-manager.extraSpecialArgs = {inherit inputs username;};
-            home-manager.users.${username}.imports = [catppuccin.homeModules.catppuccin];
             catppuccin.enable = true;
             catppuccin.autoEnable = true;
           })
@@ -148,7 +147,6 @@
         {
           nixpkgs.overlays = overlays;
           home-manager.extraSpecialArgs = {inherit inputs username;};
-          home-manager.users.${username}.imports = [catppuccin.homeModules.catppuccin];
         }
       ];
     };
