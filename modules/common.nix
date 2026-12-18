@@ -12,8 +12,6 @@
     # set up ssh server
     ../linux/features/ssh.nix
 
-    ../linux/features/docker.nix
-
     # Set up age secret key
     ../secrets/age.nix
   ];
@@ -40,7 +38,7 @@
   users.users.${username} = {
     isNormalUser = true;
     description = "Filip Krul";
-    extraGroups = ["networkmanager" "wheel" "nixeditors" "openvpn" "video" "render" "docker"];
+    extraGroups = ["networkmanager" "wheel" "nixeditors" "openvpn" "video" "render"];
     packages = [];
     shell = pkgs.fish;
     home = "/home/${username}";

@@ -13,6 +13,7 @@
     ../../modules/common.nix
     ../../home/ui
     ../../linux/fonts.nix
+    ../../linux/features/docker.nix
     ../../linux/features/gaming.nix
     ./steamvr-exporter.nix
     ../../modules/push-metrics.nix

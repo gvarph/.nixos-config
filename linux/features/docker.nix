@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  username,
+  ...
+}: {
+  users.users.${username}.extraGroups = ["docker"];
+
   virtualisation.docker = {
     enable = true;
     # autoPrune runs `docker system prune`, which also removes containers and

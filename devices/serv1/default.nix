@@ -6,7 +6,7 @@
   imports = [
     ./hardware-configuration.nix
 
-    # ../../modules/common.nix already imports docker.nix
+    ../../linux/features/docker.nix
     ../../modules/common.nix
     ../../modules/nix-maintenance.nix
     ../../modules/lan-cache.nix
