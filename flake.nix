@@ -140,7 +140,7 @@
 
     #darwin-rebuild switch --flake .#mba --show-trace
     darwinConfigurations."mba" = nix-darwin.lib.darwinSystem {
-      specialArgs = inputs // {inherit username;};
+      specialArgs = {inherit inputs username;};
 
       modules = [
         ./devices/mba

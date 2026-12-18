@@ -1,5 +1,4 @@
 {
-  self,
   lib,
   pkgs,
   inputs,
@@ -34,7 +33,7 @@
 
   programs.fish.enable = true;
 
-  system.configurationRevision = self.rev or self.dirtyRev or null;
+  system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
   system.stateVersion = 5;
 
