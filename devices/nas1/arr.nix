@@ -145,7 +145,7 @@ in {
         Wants = ["qbittorrent.service"];
       };
       containerConfig = {
-        image = "docker.io/nicholaswilde/qbittorrent-mcp-rs:0.3.9";
+        image = "docker.io/nicholaswilde/qbittorrent-mcp-rs:0.3.11";
         exec = "--server-mode http --qbittorrent-host http://qbittorrent --qbittorrent-port 8080";
         networks = [networks.servarr.ref];
         ip = "172.39.0.19";
@@ -166,25 +166,25 @@ in {
     };
     containers.radarr = lscr {
       name = "radarr";
-      tag = "7.0.3.10918-ls328";
+      tag = "7.0.3.10918-ls331";
       ip = "172.39.0.4";
       port = "7878:7878";
     };
     containers.lidarr = lscr {
       name = "lidarr";
-      tag = "3.1.6.5079-ls50";
+      tag = "3.1.6.5079-ls53";
       ip = "172.39.0.5";
       port = "8686:8686";
     };
     containers.bazarr = lscr {
       name = "bazarr";
-      tag = "v1.6.2-ls374";
+      tag = "v1.6.3-ls377";
       ip = "172.39.0.6";
       port = "6767:6767";
     };
     containers.prowlarr = lscr {
       name = "prowlarr";
-      tag = "3.1.0.5799-ls170";
+      tag = "3.1.0.5799-ls173";
       ip = "172.39.0.11";
       port = "9696:9696";
       media = false;
@@ -192,7 +192,7 @@ in {
     # Usenet client (Newshosting); nginx sab.gvarph.com -> :8085.
     containers.sabnzbd = lscr {
       name = "sabnzbd";
-      tag = "5.1.3-ls283";
+      tag = "5.2.0-ls288";
       ip = "172.39.0.13";
       port = "8085:8080";
     };
@@ -221,7 +221,7 @@ in {
       autoStart = true;
       unitConfig = guard;
       containerConfig = {
-        image = "docker.io/thewicklowwolf/lidify:0.2.11";
+        image = "docker.io/thewicklowwolf/lidify:0.2.14";
         environmentFiles = [config.age.secrets.lidify_env.path];
         environments =
           lscrEnv

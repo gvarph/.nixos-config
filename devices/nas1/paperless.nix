@@ -23,7 +23,7 @@
       autoStart = true;
       unitConfig = guard;
       containerConfig = {
-        image = "docker.io/library/redis:8.12.0";
+        image = "docker.io/library/redis:8.12.2";
         networks = [networks.paperless.ref];
         volumes = ["/flash/paperless/redis:/data:U"];
         userns = "auto";
@@ -62,7 +62,7 @@
           StartLimitIntervalSec = 0;
         };
       containerConfig = {
-        image = "ghcr.io/paperless-ngx/paperless-ngx:3.5.1";
+        image = "ghcr.io/paperless-ngx/paperless-ngx:3.6.2";
         # USERMAP_UID/GID=1000:100 in the env file: the image starts as root
         # and drops to that uid, which owns data/, consume/ and the media tree.
         environmentFiles = [envFile];
