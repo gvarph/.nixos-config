@@ -8,7 +8,7 @@
   # podman's health-on-failure plus systemd restarts replace autoheal.
   virtualisation.quadlet = let
     inherit (config.virtualisation.quadlet) networks volumes;
-    version = "v3.4.3"; # CVE fix: RCE via exiftool on upload
+    version = "v4.0.0";
     mlVersion = version;
     guard = {
       After = ["zfs-mount.service"];
@@ -24,6 +24,8 @@
     };
     # ML model downloads; disposable.
     volumes.immich-model-cache = {};
+    # v4 server cache (reverse-geocoding data first); disposable.
+    volumes.immich-server-cache = {};
 
     containers.immich-database = {
       autoStart = true;
@@ -117,6 +119,7 @@
           "/flash/immich/thumbs:/data/thumbs"
           "/tank/immich/backups:/data/backups"
           "/tank/storage/family_backup/_immich_clean:/data/family_backup:ro"
+          "${volumes.immich-server-cache.ref}:/cache"
         ];
         noNewPrivileges = true;
         healthCmd = "immich-healthcheck";

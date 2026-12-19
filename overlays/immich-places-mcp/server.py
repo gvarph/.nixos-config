@@ -57,9 +57,10 @@ class Index:
         self.ready = threading.Event()
 
     def build(self) -> None:
-        photos, page = [], 1
-        while page:
-            r = self.http.post("/search/metadata", json={"withExif": True, "size": 1000, "page": page})
+        # v4 deprecates `page` for `cursor`; follow nextCursor when present, nextPage otherwise.
+        photos, nxt = [], {"page": 1}
+        while nxt:
+            r = self.http.post("/search/metadata", json={"withExif": True, "size": 1000, **nxt})
             r.raise_for_status()
             assets = r.json()["assets"]
             for a in assets["items"]:
@@ -69,7 +70,12 @@ class Index:
                     continue
                 photos.append(Photo(a["id"], lat, lon, a.get("localDateTime") or a.get("fileCreatedAt") or "",
                                     exif.get("city") or "", exif.get("state") or "", exif.get("country") or ""))
-            page = int(assets["nextPage"]) if assets.get("nextPage") else 0
+            if assets.get("nextCursor"):
+                nxt = {"cursor": assets["nextCursor"]}
+            elif assets.get("nextPage"):
+                nxt = {"page": int(assets["nextPage"])}
+            else:
+                nxt = None
         with self.lock:
             self.photos, self.built_at = photos, time.time()
         self.ready.set()
