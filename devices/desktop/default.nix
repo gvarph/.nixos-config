@@ -22,7 +22,19 @@
     ../../modules/hibernation.nix
   ];
 
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest.extend (_: prev: {
+    # xone 0.5.8 calls snd_card_free_on_error(), which Linux 7.4 removed.
+    # Fixed on xone master (dlundqvist/xone#236) but not yet released; the
+    # version guard drops the patch once nixpkgs moves past 0.5.8.
+    xone = prev.xone.overrideAttrs (old: {
+      patches =
+        (old.patches or [])
+        ++ lib.optional (old.version == "0.5.8") (pkgs.fetchpatch {
+          url = "https://github.com/dlundqvist/xone/commit/5c25ad899d239549cbcecb2569425faf9d84a5e1.patch";
+          hash = "sha256-7GOOeDZ1pHhiHT5ufAhUtjuQfnA9V9H1z3TSgYUeCIk=";
+        });
+    });
+  });
 
   # drm: amdgpu busy % and VRAM; wifi: per-station signal, bitrate and
   # retries, which covers the Steam Frame wireless adapter's link.
