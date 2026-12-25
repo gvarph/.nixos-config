@@ -76,7 +76,8 @@ in {
         sendOptions = "Pb";
         recvOptions = "u";
         # Log and metrics stores: disposable, and not in the sanoid list above either.
-        extraArgs = ["--exclude-datasets=victoria(logs|metrics)"];
+        # @restic comes and goes under one name, which breaks incremental sends.
+        extraArgs = ["--exclude-datasets=victoria(logs|metrics)" "--exclude-snaps=^restic$"];
       };
     };
   };
