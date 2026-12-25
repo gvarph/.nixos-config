@@ -34,6 +34,9 @@
 in {
   warnings = lib.optional (!kernelNeedsPin) "nas1: nixpkgs now has ZFS-compatible Linux ${latestKernelPackage.kernel.version}; remove the Linux 7.2 pin (see the TODO in devices/nas1/default.nix and flake.nix).";
 
+  # When a build runs the box out of memory, kill the build, not services or sessions.
+  systemd.services.nix-daemon.serviceConfig.OOMScoreAdjust = 500;
+
   imports = [
     ./hardware-configuration.nix
     ./afterg3.nix
