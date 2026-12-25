@@ -204,6 +204,26 @@ in {
         ]
         ++ containerAcquisitions;
 
+      # The hub's slow rule forgets a failure per minute; this one catches a try every ~15 min.
+      scenarios = [
+        {
+          type = "leaky";
+          name = "gvarph/ssh-very-slow-bf";
+          description = "Detect very slow ssh bruteforce";
+          filter = "evt.Meta.log_type == 'ssh_failed-auth'";
+          groupby = "evt.Meta.source_ip";
+          leakspeed = "18m";
+          capacity = 20;
+          blackhole = "5m";
+          labels = {
+            service = "ssh";
+            remediation = true;
+            behavior = "ssh:bruteforce";
+            label = "SSH Very Slow Bruteforce";
+          };
+        }
+      ];
+
       # LAN VLANs and docker bridges: never ban ourselves or our own containers.
       # Cloudflare edges are a safety net in case nginx real_ip ever misses one.
       parsers.s02Enrich = [
