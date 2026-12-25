@@ -1,4 +1,8 @@
-{config, ...}: let
+{
+  config,
+  lib,
+  ...
+}: let
   port = 3010; # 3000 is taken
   # Crawled pages must not reach the LAN; Karakeep's own SSRF check only covers the first URL.
   privateNets = ["10.0.0.0/8" "172.16.0.0/12" "192.168.0.0/16" "100.64.0.0/10" "169.254.0.0/16" "fc00::/7" "fe80::/10"];
@@ -14,6 +18,10 @@
     unitConfig.ConditionPathIsMountPoint = "/var/lib/karakeep";
   };
 in {
+  # nixpkgs' karakeep pins this pnpm for its build only; drop once it moves on.
+  nixpkgs.config.permittedInsecurePackages = ["pnpm-11.27.0"];
+  warnings = lib.optional (!lib.any (p: (p.name or "") == "pnpm-11.27.0") config.services.karakeep.package.nativeBuildInputs)
+    "nas1: karakeep no longer builds with pnpm-11.27.0; drop it from permittedInsecurePackages in devices/nas1/karakeep.nix.";
   # OAUTH_CLIENT_ID, OAUTH_CLIENT_SECRET (Pocket ID) and OPENAI_API_KEY (DeepSeek).
   age.secrets.karakeep_env = {
     file = ../../secrets/karakeep_env.age;
