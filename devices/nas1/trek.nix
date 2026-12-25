@@ -2,6 +2,8 @@
   age.secrets.trek_env.file = ../../secrets/trek_env.age;
 
   # Same hardening as the old compose stack; nginx proxies trek.gvarph.com to :3100.
+  # Own network, like the other services, instead of podman's default one.
+  virtualisation.quadlet.networks.trek = {};
   virtualisation.quadlet.containers.trek = {
     autoStart = true;
     unitConfig = {
@@ -12,6 +14,7 @@
     containerConfig = {
       image = "docker.io/mauriceboe/trek:5.3.0";
       environmentFiles = [config.age.secrets.trek_env.path];
+      networks = [config.virtualisation.quadlet.networks.trek.ref];
       # Loopback only: nginx is the front door, and 3100 sits in the LAN-open range.
       publishPorts = ["127.0.0.1:3100:3000"];
       # :U re-owns the data to the container's mapped uid on each start.
