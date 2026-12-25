@@ -218,6 +218,23 @@
                 ];
               }
               {
+                # Only failed units match, so no data means all is well.
+                uid = "systemd-unit-failed";
+                title = "Service failed";
+                condition = "C";
+                for = "5m";
+                # Hourly jobs leave "failed" briefly on each retry.
+                keepFiringFor = "10m";
+                noDataState = "OK";
+                execErrState = "Error";
+                labels.severity = "warning";
+                annotations.summary = "{{ $labels.name }} has failed on {{ $labels.instance }}";
+                data = [
+                  (query ''node_systemd_unit_state{state="failed"} == 1'')
+                  (threshold "gt" 0)
+                ];
+              }
+              {
                 uid = "host-memory-low";
                 title = "Host memory low";
                 condition = "C";
