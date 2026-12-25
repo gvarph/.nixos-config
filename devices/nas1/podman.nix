@@ -1,6 +1,5 @@
 {inputs, ...}: {
   # Rootful podman quadlets; the module turns virtualisation.podman on itself.
-  # Docker stays alive next to it until the last compose stack is gone.
   imports = [inputs.quadlet-nix.nixosModules.quadlet];
 
   # `userns=auto` gives each container its own uid range from this pool, so a

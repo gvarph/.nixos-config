@@ -60,8 +60,6 @@ in {
 
     ../../modules/hermes
 
-    # Until the last compose stack has moved to podman (./podman.nix).
-    ../../linux/features/docker.nix
     ../../modules/common.nix
     ../../modules/nix-maintenance.nix
     ../../modules/lan-cache.nix
