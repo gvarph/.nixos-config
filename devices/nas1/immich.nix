@@ -8,7 +8,7 @@
   # podman's health-on-failure plus systemd restarts replace autoheal.
   virtualisation.quadlet = let
     inherit (config.virtualisation.quadlet) networks volumes;
-    version = "v4.0.0";
+    version = "v4.0.1";
     mlVersion = version;
     guard = {
       After = ["zfs-mount.service"];

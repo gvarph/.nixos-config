@@ -166,25 +166,25 @@ in {
     };
     containers.radarr = lscr {
       name = "radarr";
-      tag = "7.0.3.10918-ls331";
+      tag = "7.1.2.11103-ls332";
       ip = "172.39.0.4";
       port = "7878:7878";
     };
     containers.lidarr = lscr {
       name = "lidarr";
-      tag = "3.1.6.5079-ls53";
+      tag = "3.1.6.5079-ls54";
       ip = "172.39.0.5";
       port = "8686:8686";
     };
     containers.bazarr = lscr {
       name = "bazarr";
-      tag = "v1.6.3-ls377";
+      tag = "v1.6.3-ls378";
       ip = "172.39.0.6";
       port = "6767:6767";
     };
     containers.prowlarr = lscr {
       name = "prowlarr";
-      tag = "3.1.0.5799-ls173";
+      tag = "3.2.1.5871-ls174";
       ip = "172.39.0.11";
       port = "9696:9696";
       media = false;
@@ -192,7 +192,7 @@ in {
     # Usenet client (Newshosting); nginx sab.gvarph.com -> :8085.
     containers.sabnzbd = lscr {
       name = "sabnzbd";
-      tag = "5.2.0-ls288";
+      tag = "5.2.0-ls289";
       ip = "172.39.0.13";
       port = "8085:8080";
     };

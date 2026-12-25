@@ -59,7 +59,7 @@
           After = guard.After ++ [containers.hindsight-db.ref];
         };
       containerConfig = {
-        image = "ghcr.io/vectorize-io/hindsight:1.3.3";
+        image = "ghcr.io/vectorize-io/hindsight:1.4.1";
         environments = {
           HINDSIGHT_API_DATABASE_URL = "postgresql://postgres@hindsight-db:5432/hindsight";
           HINDSIGHT_API_LLM_PROVIDER = "deepseek";
