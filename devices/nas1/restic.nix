@@ -25,11 +25,17 @@
   # Systemd units run with a minimal PATH that lacks zfs
   zfs = "${config.boot.zfs.package}/bin/zfs";
 
-  # One command per dataset: `zfs snapshot` with several args only works
-  # within a single pool, and `zfs destroy` takes a single argument.
   # rpool/flash gets -r so its per-app children are covered.
-  destroySnapshots = lib.concatMapStringsSep "\n" (d: "${zfs} destroy ${lib.optionalString (d == "rpool/flash") "-r "}${d}@restic 2>/dev/null || true") datasets;
   createSnapshots = lib.concatMapStringsSep "\n" (d: "${zfs} snapshot ${lib.optionalString (d == "rpool/flash") "-r "}${d}@restic") datasets;
+
+  # Must fail loudly: a leftover snapshot would be backed up as if it were fresh.
+  destroySnapshots = ''
+    failed=0
+    for snap in $(${zfs} list -H -t snapshot -o name -r ${datasetArgs} | grep '@restic$'); do
+      ${zfs} destroy "$snap" || failed=1
+    done
+    [ "$failed" -eq 0 ]
+  '';
 in {
   age.secrets.hetzner_storagebox_ssh_key.file = ../../secrets/hetzner_storagebox_ssh_key.age;
   age.secrets.restic_hetzner_password.file = ../../secrets/restic_hetzner_password.age;
@@ -58,6 +64,7 @@ in {
     # single instant. Stable .zfs/snapshot/restic paths keep restic's
     # parent-snapshot detection and dedup working across runs.
     backupPrepareCommand = ''
+      set -e
       ${destroySnapshots}
       ${createSnapshots}
     '';
