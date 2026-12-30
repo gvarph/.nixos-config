@@ -51,25 +51,6 @@
     buildFlags = ["modules"];
     installTargets = ["modules_install"];
   };
-
-  # disable_ps_mode (below) doesn't cover inactive power save, which puts the
-  # idle adapter to sleep; waking it for each reconnect attempt takes seconds
-  # and blocks all network configuration. Its only switch is bit 5
-  # (RTW89_DM_INACTIVE_PS) of this debugfs file, which the driver creates just
-  # after the network device, hence the wait.
-  disableInactivePs = pkgs.writeShellScript "steam-frame-dongle-no-ips" ''
-    for _ in {1..50}; do
-      for f in /sys/kernel/debug/ieee80211/*/rtw89/disable_dm; do
-        [ -e "$f" ] || continue
-        read -r _ _ mask < "$f"
-        echo $((mask | 0x20)) > "$f"
-        exit
-      done
-      ${pkgs.coreutils}/bin/sleep 0.1
-    done
-    echo "rtw89 disable_dm not found; inactive power save stays on" >&2
-    exit 1
-  '';
 in {
   boot.extraModulePackages = lib.optional (lib.versionOlder kernel.version "7.5") rtw89-patched;
 
@@ -79,7 +60,6 @@ in {
   '';
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="28de", ATTR{idProduct}=="2432", TEST=="power/control", ATTR{power/control}="on"
-    ACTION=="add", SUBSYSTEM=="net", DRIVERS=="rtw89_8852cu", RUN+="${disableInactivePs}"
   '';
 
   # A new random MAC per scan takes the interface down and up each time, which
