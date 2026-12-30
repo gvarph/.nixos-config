@@ -10,13 +10,20 @@ final: prev: let
     hash = "sha256-/RV3XTQyXbD7t7QS4TWzjVLbZCx3kItkYeXH9ac4gio=";
   };
   contents = final.appimageTools.extract {inherit pname version src;};
+  # The app syncs its helper scripts to the headset with `rsync -a`. Store
+  # files are read-only and -a keeps that, so the headset can't replace or
+  # delete its copies and installs fail with "rm: cannot remove
+  # '.devkit-utils.frame-control/...': Permission denied".
+  rsync = final.writeShellScriptBin "rsync" ''
+    exec ${final.lib.getExe final.rsync} --chmod=u+w "$@"
+  '';
 in {
   frame-control = final.appimageTools.wrapType2 {
     inherit pname version src;
     passthru.appImageContents = contents;
     # Electron app with its own bundled Python; it talks to the headset over
-    # SSH, so make sure a client is inside the FHS env.
-    extraPkgs = p: [p.openssh];
+    # SSH, so make sure the clients are inside the FHS env.
+    extraPkgs = p: [p.openssh rsync];
     # Inside the sandbox root is unmapped, so Home Manager's ~/.ssh/config (a
     # root-owned store file) looks like nobody's and ssh rejects it: "Bad owner
     # or permissions". The app also rewrites that file, replacing the symlink.
