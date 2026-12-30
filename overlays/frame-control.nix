@@ -4,26 +4,29 @@
 # SHA256SUMS, and convert it with `nix hash convert --to sri --hash-algo sha256`.
 final: prev: let
   pname = "frame-control";
-  version = "0.4.62";
+  version = "0.4.83";
   src = prev.fetchurl {
     url = "https://github.com/saphid/frame-control/releases/download/v${version}/Frame-Control-linux-x86_64.AppImage";
-    hash = "sha256-/RV3XTQyXbD7t7QS4TWzjVLbZCx3kItkYeXH9ac4gio=";
+    hash = "sha256-9923lAT5kCVoRe+oGguqNkYWuYDShgf+0CotMtnWSr0=";
   };
-  contents = final.appimageTools.extract {inherit pname version src;};
-  # The app syncs its helper scripts to the headset with `rsync -a`. Store
-  # files are read-only and -a keeps that, so the headset can't replace or
-  # delete its copies and installs fail with "rm: cannot remove
-  # '.devkit-utils.frame-control/...': Permission denied".
-  rsync = final.writeShellScriptBin "rsync" ''
-    exec ${final.lib.getExe final.rsync} --chmod=u+w "$@"
-  '';
-in {
-  frame-control = final.appimageTools.wrapType2 {
+  contents = final.appimageTools.extract {
     inherit pname version src;
+    # The app copies its helper scripts to the headset with the modes they
+    # have here. Store files are read-only, so the headset couldn't replace or
+    # delete its copies and installs failed with "rm: cannot remove
+    # '.devkit-utils.frame-control/...': Permission denied". Not upstream yet;
+    # drop the patch once a release has the fix.
+    postExtract = ''
+      patch -d $out/resources -p1 < ${./frame-control-read-only-install.patch}
+    '';
+  };
+in {
+  frame-control = final.appimageTools.wrapAppImage {
+    inherit pname version contents;
     passthru.appImageContents = contents;
     # Electron app with its own bundled Python; it talks to the headset over
     # SSH, so make sure the clients are inside the FHS env.
-    extraPkgs = p: [p.openssh rsync];
+    extraPkgs = p: [p.openssh p.rsync];
     # Inside the sandbox root is unmapped, so Home Manager's ~/.ssh/config (a
     # root-owned store file) looks like nobody's and ssh rejects it: "Bad owner
     # or permissions". The app also rewrites that file, replacing the symlink.
