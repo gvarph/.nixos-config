@@ -39,9 +39,10 @@
   # ones the normal session runs.
   vr-session = pkgs.writeShellApplication {
     name = "vr-session";
-    runtimeInputs = [pkgs.systemd pkgs.procps pkgs.coreutils pkgs.gnugrep];
+    runtimeInputs = [pkgs.systemd pkgs.procps pkgs.coreutils pkgs.findutils pkgs.gnugrep];
     text = ''
       lock=1
+      fresh=0
       case "''${1-}" in
         "") ;;
         --unlocked) lock=0 ;;
@@ -58,6 +59,7 @@
       else
         # SSH answers before the greeter is up; let the boot finish first.
         timeout 90 systemctl is-system-running --wait >/dev/null || true
+        fresh=1
         echo "Logging in..."
         systemctl start vr-login.service
         for _ in $(seq 60); do
@@ -76,14 +78,42 @@
 
       # SteamVR (app 250820) has to be up before the headset asks for a VR game:
       # on Linux, launching one from the headset doesn't start it and the game
-      # opens flat (https://wiki.nixos.org/wiki/Steam_Frame). A Steam that is
-      # already running takes the URL over from the new process.
-      if pgrep -u "$UID" -x vrserver >/dev/null; then
+      # opens flat (https://wiki.nixos.org/wiki/Steam_Frame).
+      vr_running() { pgrep -u "$UID" -x vrserver >/dev/null; }
+      # Steam holds this pipe open once it can take URLs from a second process.
+      steam_ready() {
+        find "/proc/$(cat ~/.steam/steam.pid 2>/dev/null)/fd" -lname "$HOME/.steam/steam.pipe" 2>/dev/null | grep -q .
+      }
+
+      if vr_running; then
         echo "SteamVR is already running."
-      else
-        uwsm app -t service -- steam -silent steam://rungameid/250820
-        echo "Steam and SteamVR are starting; connect from the headset in a minute."
+        exit
       fi
+
+      # A fresh login autostarts Steam (home/ui/wayland/hyprland/lua/autostart.lua);
+      # a second one started meanwhile would race it.
+      if [ "$fresh" = 1 ]; then
+        echo "Waiting for Steam..."
+        for _ in $(seq 60); do
+          steam_ready && break
+          sleep 1
+        done
+      fi
+
+      # Steam may drop the URL while it is still signing in, so repeat it.
+      echo "Starting SteamVR..."
+      for _ in $(seq 6); do
+        uwsm app -t service -- steam -silent steam://rungameid/250820
+        for _ in $(seq 20); do
+          if vr_running; then
+            echo "SteamVR is running; connect from the headset."
+            exit
+          fi
+          sleep 1
+        done
+      done
+      echo "SteamVR did not start; Steam may be updating or need a login." >&2
+      exit 1
     '';
   };
 in {
