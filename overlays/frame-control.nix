@@ -17,6 +17,35 @@ in {
     # Electron app with its own bundled Python; it talks to the headset over
     # SSH, so make sure a client is inside the FHS env.
     extraPkgs = p: [p.openssh];
+    # Inside the sandbox root is unmapped, so Home Manager's ~/.ssh/config (a
+    # root-owned store file) looks like nobody's and ssh rejects it: "Bad owner
+    # or permissions". The app also rewrites that file, replacing the symlink.
+    # So it gets a ~/.ssh of its own, seeded once from the real one.
+    extraPreBwrapCmds = ''
+      fc_ssh="''${XDG_DATA_HOME:-$HOME/.local/share}/frame-control-ssh"
+      if [ ! -e "$fc_ssh/config" ]; then
+        mkdir -p -m 700 "$HOME/.ssh" "$fc_ssh"
+        for f in id_ed25519_frame{,.pub} id_rsa_frame_devkit{,.pub} known_hosts frame-control-hosts; do
+          if [ -e "$HOME/.ssh/$f" ]; then cp -rL "$HOME/.ssh/$f" "$fc_ssh/"; fi
+        done
+        # The block "Set Up Connection" writes; without keys, leave it to that.
+        if [ -e "$fc_ssh/id_ed25519_frame" ]; then
+          (umask 077; cat > "$fc_ssh/config") <<'EOF'
+      # >>> steam-frame (frame) >>>
+      Host frame
+        HostName frame.local
+        User steamos
+        IdentityFile ~/.ssh/id_ed25519_frame
+        IdentityFile ~/.ssh/id_rsa_frame_devkit
+        IdentitiesOnly yes
+        ServerAliveInterval 30
+      Host *
+      # <<< steam-frame (frame) <<<
+      EOF
+        fi
+      fi
+    '';
+    extraBwrapArgs = [''--bind "$fc_ssh" "$HOME/.ssh"''];
     extraInstallCommands = ''
       install -Dm444 ${contents}/frame-control.desktop \
         $out/share/applications/frame-control.desktop

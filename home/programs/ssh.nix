@@ -59,12 +59,9 @@ in {
             User = user;
           };
 
-        # Steam Frame headset, as Frame Control's "Set Up Connection" writes it
-        # (the keys are the ones it generates). Declared here because the app
-        # rewrites ~/.ssh/config in place, replacing Home Manager's symlink
-        # with a plain file, and the next activation then refuses to clobber
-        # it. Re-running Set Up Connection or editing headsets in its Devices
-        # tab does that again: move ~/.ssh/config aside and switch.
+        # Steam Frame headset, for ssh from a terminal. Uses the keys Frame
+        # Control's "Set Up Connection" generated; the app itself runs with its
+        # own ~/.ssh (see overlays/frame-control.nix) and never edits this file.
         frame = {
           HostName = "frame.local";
           User = "steamos";
