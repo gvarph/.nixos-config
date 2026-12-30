@@ -27,6 +27,7 @@
     ./programs/git
     ./programs/zoxide.nix
     ./programs/ssh.nix
+    ./programs/vr-wake.nix
 
     ./programs/claude-code
     #./programs/herdr
