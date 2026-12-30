@@ -10,8 +10,23 @@
   config = lib.mkIf (config.launcher == "look") {
     programs.lookapp = {
       enable = true;
-      # nixpkgs' build: cached, and linked against our Mesa (see flake.nix).
-      package = pkgs.lookapp;
+      # nixpkgs' build, linked against our Mesa (see flake.nix), patched so
+      # picking an app always launches it instead of raising a running window.
+      # 0.7.6 has no setting for that (upstream main adds a Ctrl+N "new
+      # instance" action, but Enter can't be bound to it: chords need a
+      # modifier). Single-instance apps (Discord, Steam) still just raise
+      # their own window. Alt+1..9 (running apps) keeps focusing. Built
+      # locally now; --replace-fail breaks the build when an update moves the
+      # code, so check upstream for a setting then.
+      package = pkgs.lookapp.overrideAttrs (old: {
+        postPatch =
+          (old.postPatch or "")
+          + ''
+            substituteInPlace apps/linows/backend/src/launch.rs \
+              --replace-fail '&& try_focus_existing(real_path)' \
+                             '&& false && try_focus_existing(real_path)'
+          '';
+      });
       # Built-in preset; it is Catppuccin Mocha. catppuccin/nix has no Look module.
       theme = "catppuccin";
       settings = {
