@@ -15,6 +15,7 @@
     ../../linux/features/docker.nix
     ../../linux/features/gaming.nix
     ./steamvr-exporter.nix
+    ./vr-session.nix
     ../../modules/push-metrics.nix
     ../../modules/nix-maintenance.nix
     ../../modules/lan-cache.nix
