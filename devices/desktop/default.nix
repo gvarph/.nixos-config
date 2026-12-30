@@ -60,6 +60,9 @@
   # Keep Wi-Fi adapters awake: power saving adds latency spikes to VR
   # streaming over the Steam Frame wireless adapter.
   networking.networkmanager.wifi.powersave = false;
+  # Wake-on-LAN by magic packet (64 is NetworkManager's "magic" flag) on wired
+  # NICs. Also needs "Resume By PCI-E Device" on and ErP off in the BIOS.
+  networking.networkmanager.connectionConfig."ethernet.wake-on-lan" = 64;
 
   nix.settings = {
     # Binary cache for the CachyOS kernel (nix-cachyos-kernel's `release`
