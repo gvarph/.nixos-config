@@ -111,6 +111,18 @@
         "type": "github"
       }
     },
+    "ee2-manifest": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-LT0DX2XQrxwrcj9jiebHPOqInr+ifEtqR0D900aMKpQ=",
+        "type": "file",
+        "url": "https://github.com/Kvan7/Exiled-Exchange-2/releases/latest/download/latest-linux.yml"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/Kvan7/Exiled-Exchange-2/releases/latest/download/latest-linux.yml"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -908,6 +920,7 @@
         "catppuccin": "catppuccin",
         "claude-code": "claude-code",
         "disko": "disko",
+        "ee2-manifest": "ee2-manifest",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
         "hyprland": "hyprland",

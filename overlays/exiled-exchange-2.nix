@@ -9,15 +9,23 @@
 #    write and re-read tens of GB through dm-crypt and stall the desktop.
 #  - --force-device-scale-factor=1 for 4K sizing, matching APT.
 #
-# To update: bump version, then take the AppImage's sha256 from the release
-# assets (`digest` in the GitHub API) and convert it with
-# `nix hash convert --hash-algo sha256 --to sri <hex>`.
-final: prev: let
+# The version isn't pinned here: it comes from upstream's release manifest
+# (latest-linux.yml, the file the app's own updater reads), which is the
+# ee2-manifest flake input. `nix flake update ee2-manifest` bumps it.
+manifest: final: prev: let
   pname = "exiled-exchange-2";
-  version = "0.16.3";
+  # The manifest is flat `key: value` YAML. The top-level sha512 is the
+  # AppImage's; the copy under `files:` is indented, so it doesn't match.
+  lines = final.lib.splitString "\n" (builtins.readFile manifest);
+  field = name:
+    final.lib.removePrefix "${name}: " (final.lib.findFirst
+      (final.lib.hasPrefix "${name}: ")
+      (throw "exiled-exchange-2: no `${name}` in the release manifest")
+      lines);
+  version = field "version";
   src = final.fetchurl {
     url = "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/v${version}/Exiled-Exchange-2-${version}.AppImage";
-    hash = "sha256-aAHFELdlL7cccpzAW9ROHF1hZDAnQGTLLtDonS0CT2Q=";
+    hash = "sha512-${field "sha512"}";
   };
   contents = final.appimageTools.extract {inherit pname version src;};
 in {
@@ -35,6 +43,11 @@ in {
       substituteInPlace $out/share/applications/exiled-exchange-2.desktop \
         --replace-fail 'Exec=AppRun --sandbox %U' 'Exec=exiled-exchange-2 %U'
       cp -r ${contents}/usr/share/icons $out/share/
+      # Keeps the locked manifest alive across garbage collection. Its URL
+      # always serves the latest release, so a collected copy can't be fetched
+      # again once upstream moves on, and evaluation fails on a hash mismatch.
+      mkdir -p $out/share/exiled-exchange-2
+      ln -s ${manifest} $out/share/exiled-exchange-2/latest-linux.yml
     '';
     meta = {
       description = "Path of Exile 2 trade and price-check overlay";

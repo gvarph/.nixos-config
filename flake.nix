@@ -68,6 +68,14 @@
     claude-code.url = "github:sadjow/claude-code-nix";
 
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
+    # Exiled Exchange 2's release manifest: names the latest version and its
+    # AppImage's sha512. overlays/exiled-exchange-2.nix reads both from it, so
+    # `nix flake update ee2-manifest` is the whole version bump.
+    ee2-manifest = {
+      url = "file+https://github.com/Kvan7/Exiled-Exchange-2/releases/latest/download/latest-linux.yml";
+      flake = false;
+    };
   };
 
   outputs = {
@@ -86,7 +94,7 @@
     # Define all overlays in one place
     overlays = [
       (import ./overlays/awakened-poe-trade.nix)
-      (import ./overlays/exiled-exchange-2.nix)
+      (import ./overlays/exiled-exchange-2.nix inputs.ee2-manifest)
       (import ./overlays/mcp-servers.nix)
       (import ./overlays/fitness-mcp.nix)
       (import ./overlays/crowdsec-lua-bouncer.nix)
