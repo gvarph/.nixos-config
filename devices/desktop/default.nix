@@ -22,6 +22,24 @@
     ../../modules/lan-cache.nix
     ../../modules/boot-systemd.nix
     ../../modules/hibernation.nix
+
+    # The kernel packages come from nix-cachyos-kernel's own nixpkgs
+    # (nixos-unstable-small), which removed xpad-noone on 2026-12-29. The xone
+    # module in our nixpkgs still turns it on by default, and evaluating the
+    # removed package throws, so turn it off here.
+    # Once nixos-unstable removes the option too (it leaves a stub with no
+    # `enable` that fails the build if set), this warns instead; delete the
+    # block then.
+    ({options, ...}: {
+      config =
+        if (options.hardware.xpad-noone or {}) ? enable
+        then {hardware.xpad-noone.enable = false;}
+        else {
+          warnings = [
+            "devices/desktop/default.nix: nixpkgs no longer has hardware.xpad-noone, so the override that disables it is dead. Remove it."
+          ];
+        };
+    })
   ];
 
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest.extend (_: prev: {
